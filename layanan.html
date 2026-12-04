@@ -24,10 +24,76 @@
   </header>
 
   <main class="container">
-    <!-- TODO (#2, Yuwand): daftar layanan dan harga sesuai desain Figma -->
-    <!-- TODO (#8, Yuwand): ganti tanda [–] dengan harga dan promo asli dari Bu Dina -->
-    <!-- Catatan (#10, Radar): kalau fitur kelola harga jadi dibuat, daftar harga diisi dari database.
-         Sepakati dulu dengan Radar bagian mana yang diisi lewat JavaScript. -->
+    <!-- Di HP bertumpuk, di laptop 2 kolom: blok biru kiri, struk layanan kanan -->
+    <div class="grid-2 layanan">
+
+      <!-- Kiri: judul halaman, stiker promo, tombol WA -->
+      <section class="bagian-biru">
+        <p class="label">Menu / Laundry Campus</p>
+        <h1>Layanan<br>&amp; Harga</h1>
+        <p>Pilih yang cocok dengan cucianmu. Semua pilihan ada dalam satu nota.</p>
+
+        <!-- TODO (#8, Yuwand): isi paket, harga, syarat, dan masa berlaku promo dari Bu Dina -->
+        <div class="stiker-promo">
+          <p class="label">Khusus maba</p>
+          <h3>Promo mahasiswa baru</h3>
+          <p>Paket &amp; harga: [–]<br>Syarat &amp; masa berlaku: [–]</p>
+        </div>
+
+        <a href="https://wa.me/6285607000022" class="btn btn-wa btn-penuh" target="_blank" rel="noopener">Tanya lewat WhatsApp</a>
+      </section>
+
+      <!-- Kanan: satu struk panjang berisi semua layanan -->
+      <!-- Catatan (#10, Radar): kalau fitur kelola harga jadi dibuat, daftar ini diisi dari database.
+           Sepakati dulu dengan Radar bagian mana yang diisi lewat JavaScript. -->
+      <section class="struk">
+        <h2>LAUNDRY CAMPUS</h2>
+        <p class="label">Daftar layanan / Harga [–]</p>
+
+        <!-- TODO (#8, Yuwand): ganti harga [–] dengan harga asli dari Bu Dina -->
+        <ul class="daftar-layanan">
+          <li>
+            <p class="layanan-nama"><span>Cuci setrika</span> <span class="harga">[–]</span></p>
+            <p>Kiloan · cuci dan setrika</p>
+            <p class="mono">Lama selesai: 1–2 hari</p>
+          </li>
+          <li>
+            <p class="layanan-nama"><span>Cuci lipat</span> <span class="harga">[–]</span></p>
+            <p>Kiloan · tanpa setrika</p>
+            <p class="mono">Lama selesai: 1–2 hari</p>
+          </li>
+          <li>
+            <p class="layanan-nama"><span>Ekspres</span> <span class="harga">[–]</span></p>
+            <p>Cuci dan setrika</p>
+            <p class="mono">Lama selesai: 2–4 jam</p>
+          </li>
+          <li>
+            <p class="layanan-nama"><span>Ekspres lipat</span> <span class="harga">[–]</span></p>
+            <p>Cuci dan lipat</p>
+            <p class="mono">Lama selesai: [–]</p>
+          </li>
+          <li>
+            <p class="layanan-nama"><span>Satuan</span> <span class="harga">[–]</span></p>
+            <p>Selimut, jaket, bed cover</p>
+            <p class="mono">Lama selesai: [–]</p>
+          </li>
+          <li>
+            <p class="layanan-nama"><span>Cuci satuan cepat</span> <span class="harga">[–]</span></p>
+            <p>Dihitung per potong</p>
+            <p class="mono">Lama selesai: [–]</p>
+          </li>
+          <li>
+            <p class="layanan-nama"><span>Antar-jemput</span> <span class="harga">[–]</span></p>
+            <p>Hanya area Keputih · jadwal: [–]</p>
+            <p class="mono">Lama selesai: biasanya 2–3 hari</p>
+          </li>
+        </ul>
+
+        <p class="keterangan">Harga belum dikonfirmasi dan lama selesai bisa lebih lama kalau sedang antre. Tanyakan sebelum menyerahkan cucian.</p>
+        <a href="lacak.html" class="btn btn-kedua btn-penuh">Lacak cucian</a>
+      </section>
+
+    </div>
   </main>
 
   <footer class="footer">

@@ -690,6 +690,64 @@ img {
   margin-bottom: 40px;       /* ruang untuk gerigi struk */
 }
 
+/* Layanan: stiker promo kuning yang sedikit miring */
+.stiker-promo {
+  margin-top: 24px;
+  padding: 20px;
+  border: var(--tepi);
+  border-radius: var(--sudut);
+  background-color: var(--kuning);
+  color: var(--tinta);
+  box-shadow: var(--bayangan);
+  transform: rotate(2deg);
+}
+
+.stiker-promo h3 {
+  margin: 8px 0 12px;
+}
+
+.stiker-promo p:last-child {
+  margin-bottom: 0;
+}
+
+/* Layanan: daftar layanan di dalam struk, tiap layanan dipisah garis putus-putus */
+.daftar-layanan {
+  margin: 16px 0;
+  padding: 0;
+  list-style: none;
+  border-top: 2px dashed var(--tinta);
+}
+
+.daftar-layanan li {
+  padding: 16px 0;
+  border-bottom: 2px dashed var(--tinta);
+}
+
+.daftar-layanan p {
+  margin: 0 0 6px;
+}
+
+.daftar-layanan p:last-child {
+  margin-bottom: 0;
+}
+
+/* Baris pertama: nama layanan di kiri, harga di kanan */
+.layanan-nama {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-weight: 700;
+}
+
+.daftar-layanan .mono {
+  font-size: 15px;
+}
+
+/* Catatan tepat di bawah daftar layanan diberi jarak dari tombol Lacak */
+.daftar-layanan + .keterangan {
+  margin-bottom: 20px;
+}
+
 /* Laptop: .grid-2 dan hero jadi dua kolom, peta lebih tinggi */
 @media (min-width: 768px) {
   .bagian-biru {
@@ -738,5 +796,11 @@ img {
   .hero h1 {
     font-size: 52px;
     line-height: 1.05;
+  }
+
+  /* Layanan: kolom kiri (blok biru) lebih sempit dari kolom struk */
+  .layanan {
+    grid-template-columns: 4fr 7fr;
+    gap: 48px;
   }
 }
