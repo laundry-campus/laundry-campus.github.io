@@ -1,16 +1,742 @@
 /* css/style.css - Yuwand (#2)
    Tampilan semua halaman, termasuk halaman milik Rafi dan Radar.
-
-   TODO (#2, Yuwand):
-   - warna, font, dan ukuran sesuai desain Figma
-   - header dan menu (.header, .logo, .menu-toggle, .nav) serta .footer
-   - rapi di layar HP 360 px tanpa geser ke samping, lalu atur untuk laptop
-   - class umum yang bisa dipakai semua halaman:
-       .container    pembungkus isi halaman
-       .btn          tombol
-       .form-group   label + kolom isian
-       .pesan-error  pesan error di bawah kolom isian (dipakai validasi.js)
-       .kartu        kotak info (hasil lacak, daftar nota)
+   Desain v2 "nota kasir": kertas krem, garis tinta tebal, bayangan tegas seperti stiker.
+   Ditulis mobile-first: aturan dasar untuk HP (360 px), lalu diatur untuk laptop di bagian bawah.
 
    Kalau butuh tampilan khusus, minta ke Yuwand lewat grup, jangan edit file ini langsung.
 */
+
+/* Tiga font dari Google Fonts: judul, isi, dan angka/nomor nota */
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=JetBrains+Mono:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap");
+
+/* ===== 1. Warna, font, dan ukuran (dari desain Figma v2) ===== */
+:root {
+  /* Palet utama v2 */
+  --biru: #1e4e9a;          /* latar biru (hero, footer), link */
+  --kuning: #ffc93c;        /* tombol utama, stiker logo, pita */
+  --kuning-muda: #ffeba8;   /* kotak sorotan */
+  --kertas: #fff9ec;        /* latar halaman dan kartu, seperti kertas nota */
+  --tinta: #14213d;         /* teks, garis tepi, bayangan */
+  --merah: #d9452b;         /* pesan error, stempel penting */
+  --hijau-wa: #25d366;      /* tombol WhatsApp */
+  --hijau-tua: #0e4d2e;     /* stempel "siap diambil" */
+  --putih: #ffffff;
+
+  /* Nama lama tetap ada supaya kode yang sudah memakainya tidak rusak.
+     Nilainya diarahkan ke palet v2. */
+  --teks: var(--tinta);
+  --teks-pudar: #4a5568;    /* teks keterangan */
+  --garis: var(--tinta);
+  --abu-muda: var(--kertas);
+  --biru-gelap: var(--tinta);
+  --biru-muda: var(--kuning-muda);
+
+  /* Gaya stiker: garis tebal + bayangan tegas tanpa blur */
+  --tepi: 2px solid var(--tinta);
+  --bayangan: 4px 4px 0 var(--tinta);
+  --sudut: 8px;
+
+  /* Font */
+  --font-judul: "Bricolage Grotesque", "Segoe UI", Arial, sans-serif;
+  --font: "Plus Jakarta Sans", "Segoe UI", Roboto, Arial, sans-serif;
+  --font-angka: "JetBrains Mono", Consolas, monospace;
+}
+
+/* ===== 2. Aturan dasar ===== */
+
+/* Lebar elemen sudah termasuk padding dan border, supaya tidak melebar keluar layar */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--tinta);
+  background-color: var(--kertas);
+
+  /* Susun header, isi, footer dari atas ke bawah, minimal setinggi layar,
+     supaya footer tetap di bawah walaupun isi halamannya pendek */
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Bagian isi mengisi sisa ruang, footer terdorong ke bawah */
+main {
+  flex: 1;
+}
+
+/* Ukuran judul sesuai Figma: H1 36 px, H2 28 px, H3 22 px */
+h1,
+h2,
+h3 {
+  margin: 0 0 12px;
+  font-family: var(--font-judul);
+  line-height: 1.15;
+}
+
+h1 {
+  font-size: 36px;
+  font-weight: 800;
+}
+
+h2 {
+  font-size: 28px;
+  font-weight: 700;
+}
+
+h3 {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+p {
+  margin: 0 0 12px;
+}
+
+a {
+  color: var(--biru);
+}
+
+/* Gambar tidak boleh lebih lebar dari layar */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* .mono: teks huruf mesin tik untuk nomor nota, jam, dan label kecil seperti "01 / PILIH LAYANAN" */
+.mono {
+  font-family: var(--font-angka);
+  letter-spacing: 0.04em;
+}
+
+/* ===== 3. Class umum (dipakai semua halaman, nama jangan diganti) ===== */
+
+/* .container: pembungkus isi halaman, ada jarak 16 px di kiri-kanan */
+.container {
+  width: 100%;
+  max-width: 1152px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+/* .btn: tombol utama kuning bergaris tinta dengan bayangan tegas */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;          /* tinggi minimal sentuh di Figma */
+  padding: 10px 20px;
+  border: var(--tepi);
+  border-radius: var(--sudut);
+  background-color: var(--kuning);
+  color: var(--tinta);
+  box-shadow: var(--bayangan);
+  font-family: var(--font);
+  font-size: 16px;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* Saat ditekan, tombol "turun" dan bayangannya hilang, seperti stiker ditekan */
+.btn:active {
+  transform: translate(4px, 4px);
+  box-shadow: none;
+}
+
+/* .btn-kedua: tombol warna kertas (pilihan kedua) */
+.btn-kedua {
+  background-color: var(--kertas);
+}
+
+/* .btn-wa: tombol hijau untuk chat WhatsApp */
+.btn-wa {
+  background-color: var(--hijau-wa);
+}
+
+/* .form-group: satu label + satu kolom isian */
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: var(--tepi);
+  border-radius: var(--sudut);
+  background-color: var(--kertas);
+  color: var(--tinta);
+  font-family: var(--font-angka);  /* isian nomor nota pakai huruf angka */
+  font-size: 16px;                 /* 16 px supaya HP tidak otomatis zoom saat mengetik */
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: 3px solid var(--kuning);
+  outline-offset: 2px;
+}
+
+/* .pesan-error: teks merah di bawah kolom isian (dipakai validasi.js milik Rafi) */
+.pesan-error {
+  margin: 6px 0 0;
+  color: var(--merah);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* Kolom isian yang salah diberi garis merah. validasi.js cukup menambah class .salah */
+.form-group .salah {
+  border-color: var(--merah);
+}
+
+/* .kartu: kotak kertas bergaris tinta untuk info (hasil lacak, daftar nota) */
+.kartu {
+  margin-bottom: 16px;
+  padding: 20px;
+  border: var(--tepi);
+  border-radius: var(--sudut);
+  background-color: var(--kertas);
+  color: var(--tinta);
+}
+
+/* ===== 4. Class baru desain v2 ===== */
+
+/* .label: tulisan kecil huruf kapital di atas judul, contoh "01 / PILIH LAYANAN" */
+.label {
+  margin-bottom: 8px;
+  font-family: var(--font-angka);
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* .keterangan: teks kecil penjelas, misalnya di bawah kolom isian */
+.keterangan {
+  margin: 8px 0 0;
+  font-size: 15px;
+}
+
+/* .btn-penuh: tombol selebar kotaknya */
+.btn-penuh {
+  width: 100%;
+}
+
+/* .link-tebal: link teks tebal, contoh "Baca aturan laundry →" */
+.link-tebal {
+  color: var(--tinta);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.link-tebal:hover {
+  text-decoration: underline;
+}
+
+/* .bagian-biru: blok berlatar biru dengan teks putih (hero, lokasi) */
+.bagian-biru {
+  margin-bottom: 48px;
+  padding: 24px 20px;
+  background-color: var(--biru);
+  color: var(--putih);
+}
+
+/* .kotak-kuning: kotak kuning muda bergaris tinta (checklist, peta) */
+.kotak-kuning {
+  margin-bottom: 16px;
+  padding: 20px;
+  border: var(--tepi);
+  border-radius: var(--sudut);
+  background-color: var(--kuning-muda);
+  color: var(--tinta);       /* tetap gelap walaupun diletakkan di .bagian-biru */
+}
+
+/* .grid-2: dua kolom di laptop, bertumpuk di HP (diatur di bagian 8) */
+.grid-2 {
+  margin-bottom: 48px;
+}
+
+/* .daftar-harga: baris nama layanan di kiri, harga di kanan */
+.daftar-harga {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.daftar-harga li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+}
+
+.harga {
+  font-family: var(--font-angka);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* .checklist: daftar dengan kotak centang kosong di depan tiap baris */
+.checklist {
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.checklist li {
+  position: relative;
+  padding: 6px 0 6px 28px;
+}
+
+.checklist li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 12px;
+  width: 12px;
+  height: 12px;
+  border: 1.5px solid var(--tinta);
+}
+
+/* .struk: kartu seperti nota kasir, dengan bayangan tegas dan tepi bawah bergerigi */
+.struk {
+  position: relative;
+  margin-bottom: 28px;       /* ruang untuk gerigi di bawahnya */
+  padding: 20px;
+  border: var(--tepi);
+  border-bottom: none;       /* bawahnya diganti gerigi */
+  border-radius: var(--sudut) var(--sudut) 0 0;
+  background-color: var(--kertas);
+  color: var(--tinta);       /* tetap gelap walaupun diletakkan di .bagian-biru */
+  box-shadow: var(--bayangan);
+}
+
+/* Gerigi: deretan segitiga kecil dibuat dengan gradasi berulang */
+.struk::after {
+  content: "";
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  bottom: -10px;
+  height: 10px;
+  background:
+    linear-gradient(135deg, var(--tinta) 50%, transparent 50%) 0 0 / 12px 10px repeat-x,
+    linear-gradient(225deg, var(--tinta) 50%, transparent 50%) 0 0 / 12px 10px repeat-x;
+}
+
+/* Garis putus-putus pemisah di dalam struk. Pakai: <hr class="garis-putus"> */
+.garis-putus {
+  margin: 16px 0;
+  border: none;
+  border-top: 2px dashed var(--tinta);
+}
+
+/* .stempel: cap status cucian, sedikit miring seperti dicap tangan */
+.stempel {
+  display: inline-block;
+  margin: 4px 0;             /* jarak kalau beberapa stempel turun ke baris baru */
+  padding: 8px 16px;
+  border: var(--tepi);
+  border-radius: 6px;
+  background-color: var(--tinta);
+  color: var(--putih);
+  font-family: var(--font-angka);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transform: rotate(-3deg);
+}
+
+/* Varian warna sesuai tahap cucian */
+.stempel-diterima {
+  background-color: var(--biru);
+}
+
+.stempel-diproses {
+  background-color: var(--kuning);
+  color: var(--tinta);
+}
+
+.stempel-siap {
+  background-color: var(--hijau-tua);
+}
+
+/* .pita: pita kuning dengan teks berjalan dari kanan ke kiri tanpa putus.
+   Susunan HTML-nya:
+     <div class="pita"><div class="pita-isi"><span>TEKS</span><span aria-hidden="true">TEKS</span></div></div>
+   Kedua <span> isinya sama persis. */
+.pita {
+  overflow: hidden;          /* teks yang keluar pita tidak terlihat */
+  margin-bottom: 48px;
+  padding: 12px 0;
+  background-color: var(--kuning);
+  font-family: var(--font-angka);
+  font-weight: 700;
+}
+
+/* .pita-isi selebar dua salinan teks, lalu digeser ke kiri sejauh setengahnya (= satu salinan).
+   Saat animasi mengulang dari awal, salinan kedua tepat berada di posisi salinan pertama,
+   jadi gerakannya terlihat menyambung terus. */
+.pita-isi {
+  display: flex;
+  width: max-content;
+  animation: pita-jalan 30s linear infinite;
+}
+
+.pita-isi span {
+  padding-right: 12px;       /* jarak antara akhir salinan pertama dan awal salinan kedua */
+  white-space: nowrap;
+}
+
+@keyframes pita-jalan {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Kalau pengguna memilih "kurangi gerakan" di HP/laptopnya, pita diam saja */
+@media (prefers-reduced-motion: reduce) {
+  .pita-isi {
+    animation: none;
+  }
+}
+
+/* .foto-placeholder: kotak pengganti foto/peta sebelum foto asli ada */
+.foto-placeholder {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 200px;
+  margin-bottom: 16px;
+  padding: 20px;
+  border: var(--tepi);
+  border-radius: var(--sudut);
+  background-color: var(--kertas);
+  color: var(--tinta);       /* tetap gelap walaupun diletakkan di .bagian-biru */
+}
+
+/* Kalau dipakai bersama .kotak-kuning (contoh: peta), latarnya kuning muda */
+.foto-placeholder.kotak-kuning {
+  background-color: var(--kuning-muda);
+}
+
+/* .wa-melayang: tombol WA bulat di kanan bawah layar, khusus HP */
+.wa-melayang {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 20;               /* selalu di atas isi halaman */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border: var(--tepi);
+  border-radius: 50%;
+  background-color: var(--hijau-wa);
+  color: var(--tinta);
+  box-shadow: var(--bayangan);
+  font-family: var(--font-angka);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* ===== 5. Header dan menu (sama di semua halaman publik) ===== */
+
+/* .header: baris atas berisi logo dan tombol menu */
+.header {
+  position: relative;        /* patokan posisi panel menu di bawahnya */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 80px;
+  padding: 0 16px;
+  background-color: var(--kertas);
+}
+
+/* Logo: "Laundry" biasa, "Campus" di stiker kuning miring */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--tinta);
+  font-family: var(--font-judul);
+  font-size: 20px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.logo-stiker {
+  padding: 2px 8px;
+  border: var(--tepi);
+  border-radius: 6px;
+  background-color: var(--kuning);
+  box-shadow: 2px 2px 0 var(--tinta);
+  transform: rotate(-3deg);
+}
+
+/* Tombol ☰ dalam kotak bergaris, hanya tampil di HP */
+.menu-toggle {
+  width: 48px;
+  height: 48px;
+  border: var(--tepi);
+  border-radius: var(--sudut);
+  background-color: var(--kertas);
+  color: var(--tinta);
+  font-size: 22px;
+  cursor: pointer;
+}
+
+/* Di HP menu disembunyikan dulu, baru muncul setelah tombol ☰ diklik (menu.js) */
+.nav {
+  display: none;
+  position: absolute;
+  top: 100%;                 /* tepat di bawah header */
+  left: 0;
+  right: 0;
+  z-index: 10;               /* tampil di atas isi halaman */
+  padding: 12px 16px 16px;
+  border-top: var(--tepi);
+  border-bottom: var(--tepi);
+  background-color: var(--kertas);
+}
+
+/* Class .terbuka ditambah/dihapus oleh menu.js */
+.nav.terbuka {
+  display: block;
+}
+
+.nav a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 52px;
+  padding: 0 16px;
+  border-radius: var(--sudut);
+  color: var(--tinta);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+/* Tanda panah kecil di kanan tiap menu (HP saja) */
+.nav a::after {
+  content: "›";
+  font-size: 20px;
+}
+
+/* Menu halaman yang sedang dibuka (class .aktif ditambah oleh menu.js) */
+.nav a.aktif {
+  background-color: var(--kuning);
+  font-weight: 700;
+}
+
+/* ===== 6. Footer (sama di semua halaman publik) ===== */
+.footer {
+  padding: 32px 24px 88px;   /* bawah dilebihkan supaya tidak tertutup tombol WA melayang */
+  background-color: var(--biru);
+  color: var(--putih);
+  overflow-wrap: anywhere;   /* teks panjang (alamat, akun TikTok) boleh patah supaya tidak keluar layar */
+}
+
+.footer p {
+  margin: 0 0 8px;
+}
+
+.footer a {
+  color: var(--putih);
+}
+
+.footer-nama {
+  font-family: var(--font-judul);
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.footer .footer-tagline {
+  margin-bottom: 24px;
+}
+
+/* ===== 7. Layar laptop (lebar 768 px ke atas) ===== */
+@media (min-width: 768px) {
+  .container {
+    padding: 48px 32px;
+  }
+
+  .header {
+    padding: 0 32px;
+  }
+
+  /* Di laptop tombol ☰ tidak perlu, menu tampil berjajar ke samping */
+  .menu-toggle {
+    display: none;
+  }
+
+  /* .nav.terbuka ikut disebut supaya menu tetap berjajar
+     walaupun sempat dibuka di layar HP lalu layarnya dilebarkan */
+  .nav,
+  .nav.terbuka {
+    display: flex;
+    gap: 8px;
+    position: static;
+    padding: 0;
+    border: none;
+  }
+
+  .nav a {
+    min-height: 40px;
+    padding: 0 10px;
+  }
+
+  /* Panah hanya untuk tampilan HP */
+  .nav a::after {
+    content: none;
+  }
+
+  /* Tombol WA melayang khusus HP */
+  .wa-melayang {
+    display: none;
+  }
+
+  /* Footer dua kolom: nama di kiri, info di kanan */
+  .footer {
+    padding: 48px;
+  }
+
+  .footer-isi {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    max-width: 1184px;
+    margin: 0 auto;
+  }
+}
+
+/* ===== 8. Susunan isi halaman (Beranda, Kontak, dan halaman lain) ===== */
+
+/* Info: judul kecil tebal lalu isinya (alamat, jam buka, TikTok) */
+.info-judul {
+  margin: 16px 0 4px;
+  font-weight: 700;
+}
+
+.info-isi {
+  margin-bottom: 0;
+  font-family: var(--font-angka);
+  overflow-wrap: anywhere;   /* teks panjang boleh patah supaya tidak keluar layar */
+}
+
+/* .peta: bingkai peta Google Maps bergaya stiker. Isinya satu <iframe> */
+.peta {
+  margin: 16px 0 20px;
+  overflow: hidden;          /* sudut iframe ikut melengkung */
+  border: var(--tepi);
+  border-radius: var(--sudut);
+  background-color: var(--kertas);
+  box-shadow: var(--bayangan);
+}
+
+.peta iframe {
+  display: block;
+  width: 100%;
+  height: 300px;
+  border: 0;
+}
+
+/* Tombol di dalam blok biru diberi jarak dari teks di atasnya */
+.bagian-biru .btn {
+  margin-top: 24px;
+}
+
+/* Di HP isi .grid-2 bertumpuk dengan jarak 32 px.
+   Elemen terakhir di .grid-2 dan di blok biru tidak perlu jarak bawah. */
+.grid-2 > * {
+  margin-bottom: 32px;
+}
+
+.grid-2 > :last-child,
+.bagian-biru > :last-child {
+  margin-bottom: 0;
+}
+
+/* Beranda: hero di HP bertumpuk (teks, kartu lacak, foto) */
+.hero-teks {
+  margin-bottom: 24px;
+}
+
+.hero-teks p:last-child {
+  margin-bottom: 0;
+}
+
+.hero-lacak {
+  margin-bottom: 40px;       /* ruang untuk gerigi struk */
+}
+
+/* Laptop: .grid-2 dan hero jadi dua kolom, peta lebih tinggi */
+@media (min-width: 768px) {
+  .bagian-biru {
+    padding: 32px;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    align-items: start;
+  }
+
+  .grid-2 > * {
+    margin-bottom: 0;
+  }
+
+  .peta iframe {
+    height: 400px;
+  }
+
+  /* Hero dibagi 3 area: teks dan foto di kiri, kartu lacak di kanan */
+  .hero {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    grid-template-areas:
+      "teks lacak"
+      "foto lacak";
+    column-gap: 48px;
+    align-items: start;
+  }
+
+  .hero-teks {
+    grid-area: teks;
+  }
+
+  .hero-lacak {
+    grid-area: lacak;
+    margin-bottom: 10px;
+  }
+
+  .hero-foto {
+    grid-area: foto;
+  }
+
+  .hero h1 {
+    font-size: 52px;
+    line-height: 1.05;
+  }
+}
