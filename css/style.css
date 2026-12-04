@@ -377,6 +377,14 @@ img {
   background-color: var(--hijau-tua);
 }
 
+/* Stempel bergaris tanpa isi warna, contoh "PENTING" di halaman Aturan */
+.stempel-garis {
+  padding: 6px 12px;
+  border-color: var(--biru);
+  background-color: transparent;
+  color: var(--biru);
+}
+
 /* .pita: pita kuning dengan teks berjalan dari kanan ke kiri tanpa putus.
    Susunan HTML-nya:
      <div class="pita"><div class="pita-isi"><span>TEKS</span><span aria-hidden="true">TEKS</span></div></div>
@@ -748,6 +756,57 @@ img {
   margin-bottom: 20px;
 }
 
+/* Aturan: daftar aturan di dalam struk, tiap aturan diberi kotak centang kosong */
+.daftar-aturan {
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 2px dashed var(--tinta);
+}
+
+.daftar-aturan li {
+  position: relative;
+  padding: 16px 0 16px 32px;   /* kiri diberi ruang untuk kotak centang */
+  border-bottom: 2px dashed var(--tinta);
+}
+
+/* Kotak centang kosong di kiri judul aturan */
+.daftar-aturan li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 24px;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--tinta);
+}
+
+.daftar-aturan h3 {
+  margin: 0 0 8px;
+}
+
+.daftar-aturan p {
+  margin: 0;
+  font-size: 15px;
+}
+
+.daftar-aturan .stempel {
+  margin-top: 12px;
+}
+
+/* Aturan: kotak "Masih ada yang bikin ragu?" di bawah struk */
+.kotak-ragu {
+  margin-top: 48px;
+}
+
+.kotak-ragu h3 {
+  margin: 0 0 8px;
+}
+
+.kotak-ragu .btn {
+  margin-top: 20px;
+}
+
 /* Laptop: .grid-2 dan hero jadi dua kolom, peta lebih tinggi */
 @media (min-width: 768px) {
   .bagian-biru {
@@ -802,5 +861,23 @@ img {
   .layanan {
     grid-template-columns: 4fr 7fr;
     gap: 48px;
+  }
+
+  /* Aturan: teks di kiri, tombol WA di kanan dalam satu baris */
+  .kotak-ragu {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    padding: 24px;
+  }
+
+  .kotak-ragu p {
+    margin: 0;
+  }
+
+  .kotak-ragu .btn {
+    width: auto;               /* di laptop tombol tidak perlu selebar kotak */
+    margin-top: 0;
   }
 }
