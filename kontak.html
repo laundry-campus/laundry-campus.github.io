@@ -12,7 +12,7 @@
   <!-- Header dan menu ini sama di semua halaman publik.
        Kalau diubah, ubah di semua halaman (termasuk lacak.html, kabari Rafi). -->
   <header class="header">
-    <a href="index.html" class="logo">Laundry Campus</a>
+    <a href="index.html" class="logo">Laundry <span class="logo-stiker">Campus</span></a>
     <button class="menu-toggle" aria-label="Buka menu">&#9776;</button>
     <nav class="nav">
       <a href="index.html">Beranda</a>
@@ -24,12 +24,71 @@
   </header>
 
   <main class="container">
-    <!-- TODO (#2, Yuwand): alamat, jam buka, dan tombol chat WhatsApp sesuai desain Figma -->
-    <!-- TODO (#8, Yuwand): pakai data kontak asli dari Bu Dina -->
+    <!-- Baris 1: ajakan chat WA (biru) + foto tempat -->
+    <div class="grid-2">
+      <section class="bagian-biru">
+        <p class="label">Kontak / Laundry Campus</p>
+        <h1>Mau tanya?<br>Mau mampir?</h1>
+        <p>Laundry kiloan dekat kampus ITS. Tanyakan kebutuhan cucianmu lewat WhatsApp.</p>
+        <a href="https://wa.me/6285607000022" class="btn btn-wa btn-penuh" target="_blank" rel="noopener">Chat WhatsApp</a>
+        <p class="mono keterangan">Nomor WhatsApp: 0856-0700-0022</p>
+      </section>
+
+      <!-- TODO (#8, Yuwand): ganti dengan foto tempat asli dari Bu Dina (simpan di img/) -->
+      <div class="foto-placeholder kotak-kuning">
+        <p class="label">Foto / [–]</p>
+        <h3>Tempat kami,<br>segera di sini.</h3>
+        <p>Placeholder foto tempat</p>
+      </div>
+    </div>
+
+    <!-- Baris 2: lokasi & jam buka (struk) + peta -->
+    <div class="grid-2">
+      <section class="struk">
+        <p class="label">Catat sebelum berangkat</p>
+        <h2>Lokasi &amp; jam buka</h2>
+        <hr class="garis-putus">
+        <p class="info-judul">Alamat</p>
+        <p class="info-isi">Jl. Keputih Utara No.75B, Keputih, Kec. Sukolilo, Surabaya</p>
+        <p class="info-judul">Jam buka</p>
+        <!-- TODO (#8, Yuwand): isi jam tutup dari Bu Dina -->
+        <p class="info-isi">Setiap hari mulai sekitar 05.30–06.00 WIB (libur hanya saat Lebaran). Jam tutup [–].</p>
+        <p class="info-judul">TikTok</p>
+        <p class="info-isi"><a href="https://www.tiktok.com/@laundrycampuskeputihsby" target="_blank" rel="noopener">@laundrycampuskeputihsby</a></p>
+        <p class="keterangan">Konfirmasikan lokasi dan jam buka sebelum datang.</p>
+      </section>
+
+      <!-- Peta lokasi: titik koordinat Laundry Campus dari Google Maps (-7.2876029, 112.8006921) -->
+      <div class="kotak-kuning">
+        <p class="label">Peta / Google Maps</p>
+        <h3>Temukan<br>Laundry Campus.</h3>
+        <div class="peta">
+          <iframe src="https://maps.google.com/maps?q=-7.2876029,112.8006921&amp;z=18&amp;output=embed"
+                  title="Peta lokasi Laundry Campus" loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+        <a href="https://maps.app.goo.gl/JZkxpiPJEREcUaeq7" class="btn btn-kedua btn-penuh" target="_blank" rel="noopener">Buka di Google Maps</a>
+      </div>
+    </div>
   </main>
 
   <footer class="footer">
-    <!-- TODO (#2, Yuwand): footer sesuai desain Figma, sama di semua halaman publik -->
+    <!-- Footer sama di semua halaman publik (dibuat Yuwand). Kalau perlu diubah, kabari Yuwand. -->
+    <div class="footer-isi">
+      <div>
+        <p class="footer-nama">Laundry Campus</p>
+        <p class="footer-tagline">Laundry kiloan dekat ITS.<br>Simpan notanya, lacak cuciannya.</p>
+      </div>
+      <div>
+        <p>Alamat: Jl. Keputih Utara No.75B, Keputih, Kec. Sukolilo, Surabaya</p>
+        <!-- TODO (#8, Yuwand): isi jam tutup dari Bu Dina -->
+        <p>Jam buka: setiap hari mulai sekitar 05.30–06.00 WIB, tutup [–]</p>
+        <p>TikTok: <a href="https://www.tiktok.com/@laundrycampuskeputihsby" target="_blank" rel="noopener">@laundrycampuskeputihsby</a></p>
+        <p><a href="login.html">Masuk pengelola</a></p>
+      </div>
+    </div>
+    <!-- Tombol WA bulat di kanan bawah layar (hanya tampil di HP) -->
+    <a href="https://wa.me/6285607000022" class="wa-melayang" target="_blank" rel="noopener" aria-label="Chat WhatsApp">WA</a>
   </footer>
 
   <script src="js/menu.js"></script>
