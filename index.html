@@ -12,7 +12,7 @@
   <!-- Header dan menu ini sama di semua halaman publik.
        Kalau diubah, ubah di semua halaman (termasuk lacak.html, kabari Rafi). -->
   <header class="header">
-    <a href="index.html" class="logo">Laundry Campus</a>
+    <a href="index.html" class="logo">Laundry <span class="logo-stiker">Campus</span></a>
     <button class="menu-toggle" aria-label="Buka menu">&#9776;</button>
     <nav class="nav">
       <a href="index.html">Beranda</a>
@@ -24,12 +24,121 @@
   </header>
 
   <main class="container">
-    <!-- TODO (#2, Yuwand): isi Beranda sesuai desain Figma -->
-    <!-- TODO (#8, Yuwand): ganti teks contoh dengan konten asli dari Bu Dina -->
+    <!-- 1. Hero: teks + foto di kiri, kartu lacak (struk) di kanan. Di HP bertumpuk. -->
+    <section class="bagian-biru hero">
+      <div class="hero-teks">
+        <p class="label">Laundry kiloan / dekat ITS</p>
+        <h1>Cucian beres.<br>Kuliah jalan.</h1>
+        <p>Nota digital di tangan. Kabar cucian tinggal cek nomor nota.</p>
+      </div>
+
+      <!-- Kartu lacak: dikirim ke lacak.html?nota=... -->
+      <div class="struk hero-lacak">
+        <p class="label">Nota digital</p>
+        <h2>Lacak cucianmu</h2>
+        <hr class="garis-putus">
+        <form action="lacak.html" method="get">
+          <div class="form-group">
+            <label for="nomor-nota">Nomor nota</label>
+            <input id="nomor-nota" type="text" name="nota" placeholder="Tulis nomor nota">
+            <p class="keterangan">Ada di nota digitalmu.</p>
+          </div>
+          <button type="submit" class="btn btn-penuh">Lacak cucian</button>
+        </form>
+        <p class="keterangan">Tanpa akun. Cukup nomor nota.</p>
+      </div>
+
+      <!-- TODO (#8, Yuwand): ganti dengan foto tempat asli dari Bu Dina (simpan di img/) -->
+      <div class="foto-placeholder hero-foto">
+        <p class="label">Foto / [–]</p>
+        <h3>Tempat kami,<br>segera di sini.</h3>
+        <p>Placeholder foto tempat</p>
+      </div>
+    </section>
+
+    <!-- 2. Pita teks berjalan. Teks ditulis dua kali supaya putarannya tidak terputus.
+         Salinan kedua disembunyikan dari pembaca layar (aria-hidden). -->
+    <div class="pita">
+      <div class="pita-isi">
+        <span>NOTA DISIMPAN / CUCIAN DILACAK / KULIAH LANJUT / NOTA DISIMPAN / CUCIAN DILACAK / KULIAH LANJUT / NOTA DISIMPAN / CUCIAN DILACAK / KULIAH LANJUT /</span>
+        <span aria-hidden="true">NOTA DISIMPAN / CUCIAN DILACAK / KULIAH LANJUT / NOTA DISIMPAN / CUCIAN DILACAK / KULIAH LANJUT / NOTA DISIMPAN / CUCIAN DILACAK / KULIAH LANJUT /</span>
+      </div>
+    </div>
+
+    <!-- 3. Layanan (struk) dan checklist sebelum ke laundry. Sebelahan di laptop. -->
+    <div class="grid-2">
+      <section class="struk">
+        <p class="label">01 / Pilih layanan</p>
+        <h2>Cucianmu,<br>caramu.</h2>
+        <hr class="garis-putus">
+        <!-- TODO (#8, Yuwand): isi harga asli dari Bu Dina -->
+        <ul class="daftar-harga">
+          <li><span>Cuci setrika</span> <span class="harga">[–]</span></li>
+          <li><span>Cuci lipat</span> <span class="harga">[–]</span></li>
+          <li><span>Ekspres</span> <span class="harga">[–]</span></li>
+          <li><span>Ekspres lipat</span> <span class="harga">[–]</span></li>
+        </ul>
+        <hr class="garis-putus">
+        <a href="layanan.html" class="btn btn-kedua btn-penuh">Lihat harga</a>
+      </section>
+
+      <section class="kotak-kuning">
+        <p class="label">02 / Sebelum berangkat</p>
+        <h2>Sebelum<br>ke laundry</h2>
+        <ul class="checklist">
+          <li>Kosongkan semua saku.</li>
+          <li>Pisahkan barang kecil.</li>
+          <li>Pakai nama yang mudah dibedakan.</li>
+          <li>Simpan nomor nota digitalmu.</li>
+        </ul>
+        <a href="aturan.html" class="link-tebal">Baca aturan laundry &rarr;</a>
+      </section>
+    </div>
+
+    <!-- 4. Lokasi, jam buka, tombol WA, dan peta -->
+    <section class="bagian-biru grid-2">
+      <div>
+        <p class="label">03 / Mampir ke tempat kami</p>
+        <h2>Dekat kampus.<br>Dekat keseharianmu.</h2>
+        <p class="info-judul">Alamat</p>
+        <p class="info-isi">Jl. Keputih Utara No.75B, Keputih, Kec. Sukolilo, Surabaya</p>
+        <p class="info-judul">Jam buka</p>
+        <!-- TODO (#8, Yuwand): isi jam tutup dari Bu Dina -->
+        <p class="info-isi">Setiap hari mulai sekitar 05.30–06.00 WIB (libur hanya saat Lebaran). Jam tutup [–].</p>
+        <a href="https://wa.me/6285607000022" class="btn btn-wa btn-penuh" target="_blank" rel="noopener">Chat WhatsApp</a>
+      </div>
+
+      <!-- Peta lokasi: titik koordinat Laundry Campus dari Google Maps (-7.2876029, 112.8006921) -->
+      <div class="kotak-kuning">
+        <p class="label">Peta / Google Maps</p>
+        <h3>Temukan<br>Laundry Campus.</h3>
+        <div class="peta">
+          <iframe src="https://maps.google.com/maps?q=-7.2876029,112.8006921&amp;z=18&amp;output=embed"
+                  title="Peta lokasi Laundry Campus" loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+        <a href="https://maps.app.goo.gl/JZkxpiPJEREcUaeq7" class="btn btn-kedua btn-penuh" target="_blank" rel="noopener">Buka di Google Maps</a>
+      </div>
+    </section>
   </main>
 
   <footer class="footer">
-    <!-- TODO (#2, Yuwand): footer sesuai desain Figma, sama di semua halaman publik -->
+    <!-- Footer sama di semua halaman publik (dibuat Yuwand). Kalau perlu diubah, kabari Yuwand. -->
+    <div class="footer-isi">
+      <div>
+        <p class="footer-nama">Laundry Campus</p>
+        <p class="footer-tagline">Laundry kiloan dekat ITS.<br>Simpan notanya, lacak cuciannya.</p>
+      </div>
+      <div>
+        <p>Alamat: Jl. Keputih Utara No.75B, Keputih, Kec. Sukolilo, Surabaya</p>
+        <!-- TODO (#8, Yuwand): isi jam tutup dari Bu Dina -->
+        <p>Jam buka: setiap hari mulai sekitar 05.30–06.00 WIB, tutup [–]</p>
+        <p>TikTok: <a href="https://www.tiktok.com/@laundrycampuskeputihsby" target="_blank" rel="noopener">@laundrycampuskeputihsby</a></p>
+        <p><a href="login.html">Masuk pengelola</a></p>
+      </div>
+    </div>
+    <!-- Tombol WA bulat di kanan bawah layar (hanya tampil di HP) -->
+    <a href="https://wa.me/6285607000022" class="wa-melayang" target="_blank" rel="noopener" aria-label="Chat WhatsApp">WA</a>
   </footer>
 
   <script src="js/menu.js"></script>
