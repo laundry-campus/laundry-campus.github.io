@@ -5,12 +5,16 @@
 // Alur singkat:
 // 1. Pengunjung menulis nomor nota lalu klik "Lacak cucian"
 // 2. Nomor dicek: kosong? formatnya salah? -> tampilkan pesan error
-// 3. Kalau benar, ambil dokumen nota dari Firestore
+// 3. Kalau benar, ambil dokumen dari koleksi "status" di Firestore
 // 4. Tampilkan status cuciannya di kartu hasil
+//
+// Susunan data mengikuti js/firebase.js (Radar): status/{nomorNota}
+// berisi nomorNota, jenisLayanan, beratKg, status, waktuTahap, perkiraanSelesai.
+// Koleksi "status" dipakai (bukan "nota") supaya nama dan nomor WA pelanggan tidak terbaca.
 
 import { db } from "./firebase.js";
-// Versi di URL ini harus sama dengan versi di js/firebase.js
-import { doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+// Versi di URL ini harus sama dengan versi di js/firebase.js (11.10.0)
+import { doc, getDoc } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
 // Ambil elemen-elemen dari lacak.html
 const form = document.getElementById("form-lacak");
@@ -20,9 +24,9 @@ const kartuHasil = document.getElementById("hasil-lacak");
 const judulHasil = document.getElementById("judul-hasil");
 const detailHasil = document.getElementById("detail-hasil");
 
-// Format nomor nota: huruf besar, angka, atau "-", panjang 4–20 karakter.
-// (Sesuaikan dengan format dari form nota baru #4)
-const FORMAT_NOTA = /^[A-Z0-9-]{4,20}$/;
+// Format nomor nota: huruf, angka, atau "-", panjang 4–30 karakter.
+// Nomor nota dibuat acak oleh form nota baru (#4). Sesuaikan kalau formatnya sudah pasti.
+const FORMAT_NOTA = /^[A-Za-z0-9-]{4,30}$/;
 
 // Saat form dikirim
 form.addEventListener("submit", function (e) {
@@ -39,7 +43,7 @@ if (nomorDariBeranda) {
 
 // Cek nomor nota dulu (#7), kalau benar baru cari di Firestore (#6)
 function cekDanLacak(nilai) {
-    const nomor = nilai.trim().toUpperCase();
+  const nomor = nilai.trim(); // hapus spasi di depan/belakang (huruf besar/kecil tidak diubah)
     input.value = nomor;
 
     if (nomor === "") {
@@ -55,14 +59,14 @@ function cekDanLacak(nilai) {
     cariNota(nomor);
 }
 
-// Ambil satu dokumen nota dari koleksi "nota" (ID dokumen = nomor nota)
+// Ambil satu dokumen dari koleksi "status" (ID dokumen = nomor nota)
 async function cariNota(nomor) {
     kartuHasil.hidden = false;
     judulHasil.textContent = "Mencari nota...";
     detailHasil.hidden = true;
 
     try {
-    const hasil = await getDoc(doc(db, "nota", nomor));
+    const hasil = await getDoc(doc(db, "status", nomor));
 
     if (!hasil.exists()) {
         judulHasil.textContent = "Nota " + nomor + " tidak ditemukan.";
@@ -72,8 +76,8 @@ async function cariNota(nomor) {
     const data = hasil.data();
     judulHasil.textContent = "Nota " + nomor;
     document.getElementById("isi-status").textContent = data.status || "-";
-    document.getElementById("isi-layanan").textContent = data.layanan || "-";
-    document.getElementById("isi-berat").textContent = data.berat ? data.berat + " kg" : "-";
+    document.getElementById("isi-layanan").textContent = data.jenisLayanan || "-";
+    document.getElementById("isi-berat").textContent = data.beratKg ? data.beratKg + " kg" : "-";
     document.getElementById("isi-selesai").textContent = formatTanggal(data.perkiraanSelesai);
     detailHasil.hidden = false;
     } catch (err) {
