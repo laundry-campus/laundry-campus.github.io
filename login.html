@@ -10,7 +10,18 @@
 </head>
 <body>
   <main class="container">
-    <!-- TODO (#4, Radar): form login (email dan password) untuk pemilik dan karyawan -->
+     <form id="form-login">
+  <label for="email">Email</label>
+  <input type="email" id="email" name="email" required>
+
+  <label for="password">Password</label>
+  <input type="password" id="password" name="password" required>
+
+  <p id="pesan-error"></p>
+  <button type="submit">Masuk</button>
+</form>
+
+<script type="module" src="js/auth.js"></script>
   </main>
 
   <script type="module" src="js/auth.js"></script>
