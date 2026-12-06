@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Lacak Cucian | Laundry Campus</title>
   <!-- TODO (#7, Rafi): isi deskripsi singkat halaman ini untuk Google -->
-  <meta name="description" content="">
+  <meta name="description" content="Cek status cucianmu di Laundry Campus Keputih cukup dengan nomor nota digital. Tanpa akun, tanpa login.">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <!-- Header dan menu ini sama di semua halaman publik (dibuat Yuwand).
-       Kalau perlu diubah, kabari Yuwand. -->
+        Kalau perlu diubah, kabari Yuwand. -->
   <header class="header">
     <a href="index.html" class="logo">Laundry <span class="logo-stiker">Campus</span></a>
     <button class="menu-toggle" aria-label="Buka menu">&#9776;</button>
@@ -26,6 +26,43 @@
   <main class="container">
     <!-- TODO (#6, Rafi): form isi nomor nota dan tempat menampilkan hasil status -->
     <!-- TODO (#7, Rafi): pesan error kalau nomor nota kosong atau formatnya salah -->
+
+    <!-- Di HP bertumpuk, di laptop 2 kolom: form di kiri, hasil di kanan -->
+    <div class="grid-2">
+
+      <!-- Form nomor nota -->
+      <section class="bagian-biru">
+        <p class="label">Lacak / Nota digital</p>
+        <h1>Lacak<br>cucianmu.</h1>
+        <p>Tulis nomor nota yang ada di nota digitalmu. Tanpa akun, cukup nomor nota.</p>
+
+        <!-- novalidate: pengecekan dikerjakan lacak.js -->
+        <form id="form-lacak" novalidate>
+          <div class="form-group">
+            <label for="nomor-nota">Nomor nota</label>
+            <input id="nomor-nota" type="text" name="nota" placeholder="Tulis nomor nota" autocomplete="off">
+            <!-- Pesan error muncul di sini -->
+            <p id="error-nota" class="pesan-error"></p>
+          </div>
+          <button type="submit" class="btn btn-penuh">Lacak cucian</button>
+        </form>
+      </section>
+
+      <!-- Kartu hasil: disembunyikan dulu (hidden), dimunculkan oleh lacak.js -->
+      <section id="hasil-lacak" class="struk" hidden>
+        <p class="label">Status cucian</p>
+        <h2 id="judul-hasil">Mencari nota...</h2>
+        <hr class="garis-putus">
+        <ul id="detail-hasil" class="daftar-harga" hidden>
+          <li><span>Status</span> <span id="isi-status" class="harga"></span></li>
+          <li><span>Layanan</span> <span id="isi-layanan" class="harga"></span></li>
+          <li><span>Berat</span> <span id="isi-berat" class="harga"></span></li>
+          <li><span>Perkiraan selesai</span> <span id="isi-selesai" class="harga"></span></li>
+        </ul>
+        <p class="keterangan">Ada pertanyaan? Chat kami lewat WhatsApp.</p>
+      </section>
+
+    </div>
   </main>
 
   <footer class="footer">
