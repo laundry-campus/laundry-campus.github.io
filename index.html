@@ -32,12 +32,17 @@
   </header>
 
   <main class="container">
-    <!-- 1. Hero: teks + foto di kiri, kartu lacak (struk) di kanan. Di HP bertumpuk. -->
+    <!-- 1. Hero: teks + stiker antar jemput di kiri, kartu lacak (struk) di kanan. Di HP bertumpuk. -->
     <section class="bagian-biru hero">
       <div class="hero-teks">
         <p class="label">Laundry kiloan / dekat ITS</p>
-        <h1>Cucian beres.<br>Kuliah jalan.</h1>
-        <p>Nota digital di tangan. Kabar cucian tinggal cek nomor nota.</p>
+        <h1>Fokus kuliah<br>saja.</h1>
+        <p>Urusan baju kotor serahkan pada kami.</p>
+        <!-- Stiker info antar jemput (memakai gaya .stiker-promo dari halaman Layanan) -->
+        <div class="stiker-promo">
+          <p class="label">Antar jemput gratis</p>
+          <p>Minimal transaksi Rp20.000 · Senin–Kamis</p>
+        </div>
       </div>
 
       <!-- Kartu lacak: dikirim ke lacak.html?nota=... -->
@@ -55,21 +60,14 @@
         </form>
         <p class="keterangan">Tanpa akun. Cukup nomor nota.</p>
       </div>
-
-      <!-- TODO (#8, Yuwand): ganti dengan foto tempat asli dari Bu Dina (simpan di img/) -->
-      <div class="foto-placeholder hero-foto">
-        <p class="label">Foto / [–]</p>
-        <h3>Tempat kami,<br>segera di sini.</h3>
-        <p>Placeholder foto tempat</p>
-      </div>
     </section>
 
     <!-- 2. Pita teks berjalan. Teks ditulis dua kali supaya putarannya tidak terputus.
          Salinan kedua disembunyikan dari pembaca layar (aria-hidden). -->
     <div class="pita">
       <div class="pita-isi">
-        <span>NOTA DISIMPAN / CUCIAN DILACAK / KULIAH LANJUT / NOTA DISIMPAN / CUCIAN DILACAK / KULIAH LANJUT / NOTA DISIMPAN / CUCIAN DILACAK / KULIAH LANJUT /</span>
-        <span aria-hidden="true">NOTA DISIMPAN / CUCIAN DILACAK / KULIAH LANJUT / NOTA DISIMPAN / CUCIAN DILACAK / KULIAH LANJUT / NOTA DISIMPAN / CUCIAN DILACAK / KULIAH LANJUT /</span>
+        <span>CUCI BAJU GAK PAKAI RIBET ✦ LEBIH CEPAT, LEBIH HEMAT ✦ CUCI BAJU GAK PAKAI RIBET ✦ LEBIH CEPAT, LEBIH HEMAT ✦ CUCI BAJU GAK PAKAI RIBET ✦ LEBIH CEPAT, LEBIH HEMAT ✦</span>
+        <span aria-hidden="true">CUCI BAJU GAK PAKAI RIBET ✦ LEBIH CEPAT, LEBIH HEMAT ✦ CUCI BAJU GAK PAKAI RIBET ✦ LEBIH CEPAT, LEBIH HEMAT ✦ CUCI BAJU GAK PAKAI RIBET ✦ LEBIH CEPAT, LEBIH HEMAT ✦</span>
       </div>
     </div>
 
@@ -79,12 +77,12 @@
         <p class="label">01 / Pilih layanan</p>
         <h2>Cucianmu,<br>caramu.</h2>
         <hr class="garis-putus">
-        <!-- TODO (#8, Yuwand): isi harga asli dari Bu Dina -->
+        <!-- Ringkasan 4 kelompok layanan; harga lengkap ada di layanan.html -->
         <ul class="daftar-harga">
-          <li><span>Cuci setrika</span> <span class="harga">[–]</span></li>
-          <li><span>Cuci lipat</span> <span class="harga">[–]</span></li>
-          <li><span>Ekspres</span> <span class="harga">[–]</span></li>
-          <li><span>Ekspres lipat</span> <span class="harga">[–]</span></li>
+          <li><span>Kiloan</span> <span class="harga">mulai Rp4.000/kg</span></li>
+          <li><span>Express kilat</span> <span class="harga">8 jam &amp; 4 jam</span></li>
+          <li><span>Paket ospek &amp; almamater</span> <span class="harga">mulai Rp10.000</span></li>
+          <li><span>Satuan</span> <span class="harga">sprei, selimut, dll.</span></li>
         </ul>
         <hr class="garis-putus">
         <a href="layanan.html" class="btn btn-kedua btn-penuh">Lihat harga</a>
@@ -112,11 +110,6 @@
         <p class="info-isi">Jl. Keputih Utara No.75B, Keputih, Kec. Sukolilo, Surabaya</p>
         <p class="info-judul">Jam buka</p>
         <p class="info-isi">Setiap hari 05.30–20.00 WIB (libur hanya saat Lebaran).</p>
-        <!-- Stiker info antar jemput (memakai gaya .stiker-promo dari halaman Layanan) -->
-        <div class="stiker-promo">
-          <p class="label">Antar jemput gratis</p>
-          <p>Minimal transaksi Rp20.000 · Senin–Kamis</p>
-        </div>
         <a href="https://wa.me/6285607000022" class="btn btn-wa btn-penuh" target="_blank" rel="noopener">Chat WhatsApp</a>
       </div>
 

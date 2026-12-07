@@ -828,15 +828,13 @@ img {
     height: 400px;
   }
 
-  /* Hero dibagi 3 area: teks dan foto di kiri, kartu lacak di kanan */
+  /* Hero dibagi 2 area: teks (dan stiker) di kiri, kartu lacak di kanan */
   .hero {
     display: grid;
     grid-template-columns: 1.6fr 1fr;
-    grid-template-areas:
-      "teks lacak"
-      "foto lacak";
+    grid-template-areas: "teks lacak";
     column-gap: 48px;
-    align-items: start;
+    align-items: center;
   }
 
   .hero-teks {
@@ -846,10 +844,6 @@ img {
   .hero-lacak {
     grid-area: lacak;
     margin-bottom: 10px;
-  }
-
-  .hero-foto {
-    grid-area: foto;
   }
 
   .hero h1 {
