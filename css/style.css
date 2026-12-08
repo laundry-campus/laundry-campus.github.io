@@ -573,10 +573,14 @@ img {
   color: var(--putih);
 }
 
-.footer-nama {
-  font-family: var(--font-judul);
-  font-size: 28px;
-  font-weight: 700;
+/* Logo toko di footer, tampil seperti stiker.
+   Pakai filter drop-shadow (bukan box-shadow) supaya bayangan ikut bentuk logo yang miring di kanan. */
+.footer-logo {
+  display: block;
+  width: 220px;
+  max-width: 100%;
+  margin-bottom: 16px;
+  filter: drop-shadow(4px 4px 0 var(--tinta));
 }
 
 .footer .footer-tagline {
