@@ -751,6 +751,22 @@ img {
   font-size: 15px;
 }
 
+/* Layanan: judul tiap kelompok harga (Kiloan, Express kilat, Paket, Satuan) */
+.kelompok-judul {
+  margin: 28px 0 2px;
+}
+
+.kelompok-judul + .keterangan {
+  margin: 0;
+}
+
+/* Daftar satuan di halaman Layanan memakai .daftar-harga, diberi garis atas-bawah (hanya di halaman Layanan) */
+.layanan .daftar-harga {
+  margin: 12px 0 16px;
+  border-top: 2px dashed var(--tinta);
+  border-bottom: 2px dashed var(--tinta);
+}
+
 /* Catatan tepat di bawah daftar layanan diberi jarak dari tombol Lacak */
 .daftar-layanan + .keterangan {
   margin-bottom: 20px;
