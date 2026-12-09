@@ -33,3 +33,15 @@ semuaLink.forEach(function (link) {
     link.setAttribute("aria-current", "page"); // memberi tahu pembaca layar
   }
 });
+
+// 3. Peta Google Maps baru dimuat setelah tombol "Tampilkan peta" diklik
+const tombolPeta = document.querySelectorAll(".peta-tombol");
+tombolPeta.forEach(function (tombol) {
+  tombol.addEventListener("click", function () {
+    const peta = document.createElement("iframe");
+    peta.src = tombol.dataset.src;
+    peta.title = "Peta lokasi Laundry Campus";
+    peta.referrerPolicy = "no-referrer-when-downgrade";
+    tombol.replaceWith(peta);
+  });
+});

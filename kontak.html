@@ -64,10 +64,13 @@
       <div class="kotak-kuning">
         <p class="label">Peta / Google Maps</p>
         <h3>Temukan<br>Laundry Campus.</h3>
+        <!-- Peta baru dimuat setelah tombol diklik (js/menu.js), supaya halaman
+             tidak langsung memuat cookie Google Maps (saran Lighthouse) -->
         <div class="peta">
-          <iframe src="https://maps.google.com/maps?q=-7.2876029,112.8006921&amp;z=18&amp;output=embed"
-                  title="Peta lokasi Laundry Campus" loading="lazy"
-                  referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <button type="button" class="peta-tombol"
+                  data-src="https://maps.google.com/maps?q=-7.2876029,112.8006921&amp;z=18&amp;output=embed">
+            Tampilkan peta
+          </button>
         </div>
         <a href="https://maps.app.goo.gl/JZkxpiPJEREcUaeq7" class="btn btn-kedua btn-penuh" target="_blank" rel="noopener">Buka di Google Maps</a>
       </div>

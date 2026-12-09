@@ -667,11 +667,26 @@ img {
   box-shadow: var(--bayangan);
 }
 
-.peta iframe {
+.peta iframe,
+.peta-tombol {
   display: block;
   width: 100%;
   height: 300px;
   border: 0;
+}
+
+/* Tombol pengganti peta sebelum diklik */
+.peta-tombol {
+  font: inherit;
+  font-weight: 700;
+  color: var(--tinta);
+  background-color: var(--kertas);
+  cursor: pointer;
+}
+
+.peta-tombol:hover,
+.peta-tombol:focus-visible {
+  text-decoration: underline;
 }
 
 /* Tombol di dalam blok biru diberi jarak dari teks di atasnya */
@@ -845,7 +860,8 @@ img {
     margin-bottom: 0;
   }
 
-  .peta iframe {
+  .peta iframe,
+  .peta-tombol {
     height: 400px;
   }
 
