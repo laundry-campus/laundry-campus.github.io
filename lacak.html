@@ -67,9 +67,16 @@
           <li><span>Berat</span> <span id="isi-berat" class="harga"></span></li>
           <li><span>Perkiraan selesai</span> <span id="isi-selesai" class="harga"></span></li>
         </ul>
+
+        <!-- 3 tahap cucian + jamnya (dari waktuTahap). Class .stempel sudah ada di style.css -->
+        <hr class="garis-putus">
+        <ol id="tahap-hasil" class="daftar-harga" hidden>
+          <li><span class="stempel stempel-diterima">Diterima</span> <span id="jam-diterima" class="harga">belum</span></li>
+          <li><span class="stempel stempel-diproses">Diproses</span> <span id="jam-diproses" class="harga">belum</span></li>
+          <li><span class="stempel stempel-siap">Siap diambil</span> <span id="jam-siapDiambil" class="harga">belum</span></li>
+        </ol>
         <p class="keterangan">Ada pertanyaan? Chat kami lewat WhatsApp.</p>
       </section>
-
     </div>
   </main>
 
@@ -77,7 +84,7 @@
     <!-- Footer sama di semua halaman publik (dibuat Yuwand). Kalau perlu diubah, kabari Yuwand. -->
     <div class="footer-isi">
       <div>
-        <img src="img/logo.png" alt="Logo Laundry Campus" class="footer-logo">
+        <img src="img/logo.png" alt="Logo Laundry Campus" class="footer-logo" width="800" height="242">
         <p class="footer-tagline">Laundry kiloan dekat ITS.<br>Simpan notanya, lacak cuciannya.</p>
       </div>
       <div>
