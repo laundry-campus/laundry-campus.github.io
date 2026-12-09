@@ -896,3 +896,49 @@ img {
     margin-top: 0;
   }
 }
+
+/* Beranda: testimoni pelanggan (ulasan Google Maps). Di HP bertumpuk, di laptop 3 kolom */
+.testimoni {
+  margin-top: 48px;
+}
+
+.testimoni-daftar {
+  display: grid;
+  gap: 24px;
+}
+
+.kartu-testimoni {
+  margin: 0;
+  padding: 20px;
+  border: var(--tepi);
+  border-radius: var(--sudut);
+  background-color: var(--kertas);
+  box-shadow: var(--bayangan);
+}
+
+.kartu-testimoni .bintang {
+  margin: 0 0 8px;
+  color: var(--kuning);
+  letter-spacing: 0.1em;
+  -webkit-text-stroke: 1px var(--tinta);   /* bintang kuning bergaris tinta, seperti stiker */
+}
+
+.kartu-testimoni blockquote {
+  margin: 0 0 12px;
+}
+
+.kartu-testimoni figcaption {
+  font-weight: 700;
+}
+
+.kartu-testimoni figcaption .mono {
+  font-weight: 400;
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  .testimoni-daftar {
+    grid-template-columns: repeat(3, 1fr);
+    align-items: start;
+  }
+}
