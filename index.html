@@ -1,18 +1,30 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
+  <!-- charset UTF-8: supaya huruf dan simbol (–, ✦, ★) tampil dengan benar -->
   <meta charset="UTF-8">
+  <!-- viewport: lebar halaman mengikuti lebar layar HP. Wajib supaya tampilan bisa responsif -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Beranda | Laundry Campus</title>
-  <!-- TODO (#7, Rafi): isi deskripsi singkat halaman ini untuk Google -->
+  <!-- Deskripsi singkat halaman untuk hasil pencarian Google (#7, Rafi) -->
   <meta name="description" content="Laundry kiloan dekat ITS. Fokus kuliah saja, urusan baju kotor serahkan pada kami.">
+  <!-- Hubungkan file tampilan (CSS) dan ikon kecil di tab browser -->
   <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="img/favicon.png">
+  <!-- Pratinjau saat link dibagikan (Open Graph) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Laundry Campus Keputih">
+  <meta property="og:title" content="Laundry Campus Keputih">
+  <meta property="og:description" content="Laundry kiloan dekat ITS di Keputih, Surabaya. Fokus kuliah saja, urusan baju kotor serahkan pada kami. Cek status cucian cukup dengan nomor nota.">
+  <meta property="og:url" content="https://laundry-campus.github.io/">
+  <meta property="og:image" content="https://laundry-campus.github.io/img/og-image.png">
 </head>
 <body>
   <!-- Header dan menu ini sama di semua halaman publik.
        Kalau diubah, ubah di semua halaman (termasuk lacak.html, kabari Rafi). -->
   <header class="header">
     <a href="index.html" class="logo">Laundry <span class="logo-stiker">Campus</span></a>
+    <!-- Tombol ☰ hanya tampil di HP. aria-label = teks untuk pembaca layar, karena tombolnya hanya berisi simbol -->
     <button class="menu-toggle" aria-label="Buka menu">&#9776;</button>
     <nav class="nav">
       <a href="index.html">Beranda</a>
@@ -24,21 +36,28 @@
   </header>
 
   <main class="container">
-    <!-- 1. Hero: teks + foto di kiri, kartu lacak (struk) di kanan. Di HP bertumpuk. -->
+    <!-- 1. Hero: teks + stiker antar jemput di kiri, kartu lacak (struk) di kanan. Di HP bertumpuk. -->
     <section class="bagian-biru hero">
       <div class="hero-teks">
         <p class="label">Laundry kiloan / dekat ITS</p>
-        <h1>Cucian beres.<br>Kuliah jalan.</h1>
-        <p>Nota digital di tangan. Kabar cucian tinggal cek nomor nota.</p>
+        <h1>Fokus kuliah<br>saja.</h1>
+        <p>Urusan baju kotor serahkan pada kami.</p>
+        <!-- Stiker info antar jemput (memakai gaya .stiker-promo dari halaman Layanan) -->
+        <div class="stiker-promo">
+          <p class="label">Antar jemput gratis</p>
+          <p>Minimal transaksi Rp20.000 · Senin–Kamis</p>
+        </div>
       </div>
 
-      <!-- Kartu lacak: dikirim ke lacak.html?nota=... -->
+      <!-- Kartu lacak. Form dikirim ke lacak.html dengan method get, jadi isiannya ikut di alamat:
+           lacak.html?nota=NOMOR ("nota" berasal dari name="nota"). Alamat itu dibaca lacak.js milik Rafi -->
       <div class="struk hero-lacak">
         <p class="label">Nota digital</p>
         <h2>Lacak cucianmu</h2>
         <hr class="garis-putus">
         <form action="lacak.html" method="get">
           <div class="form-group">
+            <!-- for pada label sama dengan id pada input, jadi klik tulisan "Nomor nota" langsung ke kolom isian -->
             <label for="nomor-nota">Nomor nota</label>
             <input id="nomor-nota" type="text" name="nota" placeholder="Tulis nomor nota">
             <p class="keterangan">Ada di nota digitalmu.</p>
@@ -47,21 +66,14 @@
         </form>
         <p class="keterangan">Tanpa akun. Cukup nomor nota.</p>
       </div>
-
-      <!-- TODO (#8, Yuwand): ganti dengan foto tempat asli dari Bu Dina (simpan di img/) -->
-      <div class="foto-placeholder hero-foto">
-        <p class="label">Foto / [–]</p>
-        <h3>Tempat kami,<br>segera di sini.</h3>
-        <p>Placeholder foto tempat</p>
-      </div>
     </section>
 
     <!-- 2. Pita teks berjalan. Teks ditulis dua kali supaya putarannya tidak terputus.
          Salinan kedua disembunyikan dari pembaca layar (aria-hidden). -->
     <div class="pita">
       <div class="pita-isi">
-        <span>NOTA DISIMPAN / CUCIAN DILACAK / KULIAH LANJUT / NOTA DISIMPAN / CUCIAN DILACAK / KULIAH LANJUT / NOTA DISIMPAN / CUCIAN DILACAK / KULIAH LANJUT /</span>
-        <span aria-hidden="true">NOTA DISIMPAN / CUCIAN DILACAK / KULIAH LANJUT / NOTA DISIMPAN / CUCIAN DILACAK / KULIAH LANJUT / NOTA DISIMPAN / CUCIAN DILACAK / KULIAH LANJUT /</span>
+        <span>CUCI BAJU GAK PAKAI RIBET ✦ LEBIH CEPAT, LEBIH HEMAT ✦ CUCI BAJU GAK PAKAI RIBET ✦ LEBIH CEPAT, LEBIH HEMAT ✦ CUCI BAJU GAK PAKAI RIBET ✦ LEBIH CEPAT, LEBIH HEMAT ✦</span>
+        <span aria-hidden="true">CUCI BAJU GAK PAKAI RIBET ✦ LEBIH CEPAT, LEBIH HEMAT ✦ CUCI BAJU GAK PAKAI RIBET ✦ LEBIH CEPAT, LEBIH HEMAT ✦ CUCI BAJU GAK PAKAI RIBET ✦ LEBIH CEPAT, LEBIH HEMAT ✦</span>
       </div>
     </div>
 
@@ -69,14 +81,15 @@
     <div class="grid-2">
       <section class="struk">
         <p class="label">01 / Pilih layanan</p>
-        <h2>Cucianmu,<br>caramu.</h2>
+        <h2>Mau cepat<br>atau hemat?</h2>
         <hr class="garis-putus">
-        <!-- TODO (#8, Yuwand): isi harga asli dari Bu Dina -->
+        <!-- Ringkasan 4 kelompok layanan; harga lengkap ada di layanan.html.
+             Tanda & ditulis &amp; di HTML -->
         <ul class="daftar-harga">
-          <li><span>Cuci setrika</span> <span class="harga">[–]</span></li>
-          <li><span>Cuci lipat</span> <span class="harga">[–]</span></li>
-          <li><span>Ekspres</span> <span class="harga">[–]</span></li>
-          <li><span>Ekspres lipat</span> <span class="harga">[–]</span></li>
+          <li><span>Kiloan</span> <span class="harga">mulai Rp4.000/kg</span></li>
+          <li><span>Express kilat</span> <span class="harga">8 jam &amp; 4 jam</span></li>
+          <li><span>Paket ospek &amp; almamater</span> <span class="harga">mulai Rp10.000</span></li>
+          <li><span>Satuan</span> <span class="harga">sprei, selimut, dll.</span></li>
         </ul>
         <hr class="garis-putus">
         <a href="layanan.html" class="btn btn-kedua btn-penuh">Lihat harga</a>
@@ -89,7 +102,7 @@
           <li>Kosongkan semua saku.</li>
           <li>Pisahkan barang kecil.</li>
           <li>Pakai nama yang mudah dibedakan.</li>
-          <li>Simpan nomor nota digitalmu.</li>
+          <li>Simpan nomor notamu.</li>
         </ul>
         <a href="aturan.html" class="link-tebal">Baca aturan laundry &rarr;</a>
       </section>
@@ -103,8 +116,9 @@
         <p class="info-judul">Alamat</p>
         <p class="info-isi">Jl. Keputih Utara No.75B, Keputih, Kec. Sukolilo, Surabaya</p>
         <p class="info-judul">Jam buka</p>
-        <!-- TODO (#8, Yuwand): isi jam tutup dari Bu Dina -->
-        <p class="info-isi">Setiap hari mulai sekitar 05.30–06.00 WIB (libur hanya saat Lebaran). Jam tutup [–].</p>
+        <p class="info-isi">Setiap hari 06.00–20.00 WIB (libur hanya saat Lebaran).</p>
+        <!-- wa.me/62... membuka chat WhatsApp toko (62 = kode negara Indonesia).
+             target="_blank" membuka tab baru, rel="noopener" supaya tab baru tidak bisa mengakses halaman ini -->
         <a href="https://wa.me/6285607000022" class="btn btn-wa btn-penuh" target="_blank" rel="noopener">Chat WhatsApp</a>
       </div>
 
@@ -112,12 +126,42 @@
       <div class="kotak-kuning">
         <p class="label">Peta / Google Maps</p>
         <h3>Temukan<br>Laundry Campus.</h3>
+        <!-- Peta baru dimuat setelah tombol diklik (js/menu.js), supaya halaman
+             tidak langsung memuat cookie Google Maps (saran Lighthouse).
+             data-src menyimpan alamat peta sampai tombolnya diklik -->
         <div class="peta">
-          <iframe src="https://maps.google.com/maps?q=-7.2876029,112.8006921&amp;z=18&amp;output=embed"
-                  title="Peta lokasi Laundry Campus" loading="lazy"
-                  referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <button type="button" class="peta-tombol"
+                  data-src="https://maps.google.com/maps?q=-7.2876029,112.8006921&amp;z=18&amp;output=embed">
+            Tampilkan peta
+          </button>
         </div>
         <a href="https://maps.app.goo.gl/JZkxpiPJEREcUaeq7" class="btn btn-kedua btn-penuh" target="_blank" rel="noopener">Buka di Google Maps</a>
+      </div>
+    </section>
+
+    <!-- 5. Testimoni: ulasan asli bintang 5 dari Google Maps Laundry Campus (Des 2026).
+         Bu Dina mengizinkan ulasan dipakai (wawancara 5 Nov). Nama ditulis singkat. -->
+    <section class="testimoni">
+      <p class="label">04 / Kata pelanggan</p>
+      <h2>Kata mereka<br>yang sudah mencoba.</h2>
+      <div class="testimoni-daftar">
+        <!-- Satu kartu = satu <figure>: <blockquote> untuk isi ulasan, <figcaption> untuk nama pengulas.
+             role="img" + aria-label supaya pembaca layar membaca "Bintang 5 dari 5", bukan simbolnya satu per satu -->
+        <figure class="kartu-testimoni">
+          <p class="bintang" role="img" aria-label="Bintang 5 dari 5">★★★★★</p>
+          <blockquote>Laundry sehari jadi pokoknya masukin hari ini, besok jam 8 malem jadi. Bersih juga laundry nya</blockquote>
+          <figcaption>Nafi' M. <span class="mono">/ Google Maps</span></figcaption>
+        </figure>
+        <figure class="kartu-testimoni">
+          <p class="bintang" role="img" aria-label="Bintang 5 dari 5">★★★★★</p>
+          <blockquote>laundry nya bersih, rapi dan cepet, cocok bgt buat mahasiswa yg mager nyuci baju</blockquote>
+          <figcaption>M. Royyan <span class="mono">/ Google Maps</span></figcaption>
+        </figure>
+        <figure class="kartu-testimoni">
+          <p class="bintang" role="img" aria-label="Bintang 5 dari 5">★★★★★</p>
+          <blockquote>Laundry Campus emang terbaik! Bersih, rapi, dan yang paling penting jujur. Aku sempet ketinggalan dompet di baju laundry, dan langsung dikabarin sama mereka. Salut banget! Highly recommended</blockquote>
+          <figcaption>Daffa R. <span class="mono">/ Google Maps</span></figcaption>
+        </figure>
       </div>
     </section>
   </main>
@@ -126,13 +170,13 @@
     <!-- Footer sama di semua halaman publik (dibuat Yuwand). Kalau perlu diubah, kabari Yuwand. -->
     <div class="footer-isi">
       <div>
-        <p class="footer-nama">Laundry Campus</p>
+        <!-- width dan height = ukuran asli gambar, supaya browser menyiapkan tempatnya dan halaman tidak bergeser saat logo dimuat -->
+        <img src="img/logo.png" alt="Logo Laundry Campus" class="footer-logo" width="800" height="242">
         <p class="footer-tagline">Laundry kiloan dekat ITS.<br>Simpan notanya, lacak cuciannya.</p>
       </div>
       <div>
         <p>Alamat: Jl. Keputih Utara No.75B, Keputih, Kec. Sukolilo, Surabaya</p>
-        <!-- TODO (#8, Yuwand): isi jam tutup dari Bu Dina -->
-        <p>Jam buka: setiap hari mulai sekitar 05.30–06.00 WIB, tutup [–]</p>
+        <p>Jam buka: setiap hari 06.00–20.00 WIB</p>
         <p>TikTok: <a href="https://www.tiktok.com/@laundrycampuskeputihsby" target="_blank" rel="noopener">@laundrycampuskeputihsby</a></p>
         <p><a href="login.html">Masuk pengelola</a></p>
       </div>
@@ -141,6 +185,7 @@
     <a href="https://wa.me/6285607000022" class="wa-melayang" target="_blank" rel="noopener" aria-label="Chat WhatsApp">WA</a>
   </footer>
 
+  <!-- JavaScript dipanggil paling akhir, setelah semua elemen HTML di atas selesai dimuat -->
   <script src="js/menu.js"></script>
 </body>
 </html>

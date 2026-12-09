@@ -4,9 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Kontak | Laundry Campus</title>
-  <!-- TODO (#7, Rafi): isi deskripsi singkat halaman ini untuk Google (sementara)-->
+  <!-- Deskripsi singkat halaman untuk hasil pencarian Google (#7, Rafi) -->
   <meta name="description" content="Hubungi Laundry Campus lewat WhatsApp 0856-0700-0022. Buka setiap hari.">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="img/favicon.png">
+  <!-- Pratinjau saat link dibagikan (Open Graph) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Laundry Campus Keputih">
+  <meta property="og:title" content="Kontak | Laundry Campus">
+  <meta property="og:description" content="Hubungi Laundry Campus lewat WhatsApp 0856-0700-0022. Buka setiap hari.">
+  <meta property="og:url" content="https://laundry-campus.github.io/kontak.html">
+  <meta property="og:image" content="https://laundry-campus.github.io/img/og-image.png">
 </head>
 <body>
   <!-- Header dan menu ini sama di semua halaman publik.
@@ -24,23 +32,14 @@
   </header>
 
   <main class="container">
-    <!-- Baris 1: ajakan chat WA (biru) + foto tempat -->
-    <div class="grid-2">
-      <section class="bagian-biru">
-        <p class="label">Kontak / Laundry Campus</p>
-        <h1>Mau tanya?<br>Mau mampir?</h1>
-        <p>Laundry kiloan dekat kampus ITS. Tanyakan kebutuhan cucianmu lewat WhatsApp.</p>
-        <a href="https://wa.me/6285607000022" class="btn btn-wa btn-penuh" target="_blank" rel="noopener">Chat WhatsApp</a>
-        <p class="mono keterangan">Nomor WhatsApp: 0856-0700-0022</p>
-      </section>
-
-      <!-- TODO (#8, Yuwand): ganti dengan foto tempat asli dari Bu Dina (simpan di img/) -->
-      <div class="foto-placeholder kotak-kuning">
-        <p class="label">Foto / [–]</p>
-        <h3>Tempat kami,<br>segera di sini.</h3>
-        <p>Placeholder foto tempat</p>
-      </div>
-    </div>
+    <!-- Baris 1: ajakan chat WA (biru), selebar penuh -->
+    <section class="bagian-biru">
+      <p class="label">Hubungi kami</p>
+      <h1>Ada yang mau<br>ditanyakan?</h1>
+      <p>Chat kami lewat WhatsApp. Kami balas secepatnya selama jam buka.</p>
+      <a href="https://wa.me/6285607000022" class="btn btn-wa btn-penuh" target="_blank" rel="noopener">Chat WhatsApp</a>
+      <p class="mono keterangan">Nomor WhatsApp: 0856-0700-0022</p>
+    </section>
 
     <!-- Baris 2: lokasi & jam buka (struk) + peta -->
     <div class="grid-2">
@@ -51,21 +50,28 @@
         <p class="info-judul">Alamat</p>
         <p class="info-isi">Jl. Keputih Utara No.75B, Keputih, Kec. Sukolilo, Surabaya</p>
         <p class="info-judul">Jam buka</p>
-        <!-- TODO (#8, Yuwand): isi jam tutup dari Bu Dina -->
-        <p class="info-isi">Setiap hari mulai sekitar 05.30–06.00 WIB (libur hanya saat Lebaran). Jam tutup [–].</p>
+        <p class="info-isi">Setiap hari 06.00–20.00 WIB (libur hanya saat Lebaran).</p>
+        <p class="info-judul">Pembayaran</p>
+        <p class="info-isi">Bayar di awal, sebelum cucian diproses. Tunjukkan nota saat mengambil cucian.</p>
+        <p class="info-judul">Antar jemput</p>
+        <p class="info-isi">Gratis untuk transaksi minimal Rp20.000, jadwal Senin–Kamis.</p>
         <p class="info-judul">TikTok</p>
         <p class="info-isi"><a href="https://www.tiktok.com/@laundrycampuskeputihsby" target="_blank" rel="noopener">@laundrycampuskeputihsby</a></p>
-        <p class="keterangan">Konfirmasikan lokasi dan jam buka sebelum datang.</p>
+        <p class="keterangan">Cek lokasi dan jam buka sebelum datang.</p>
       </section>
 
       <!-- Peta lokasi: titik koordinat Laundry Campus dari Google Maps (-7.2876029, 112.8006921) -->
       <div class="kotak-kuning">
         <p class="label">Peta / Google Maps</p>
         <h3>Temukan<br>Laundry Campus.</h3>
+        <!-- Peta baru dimuat setelah tombol diklik (js/menu.js), supaya halaman
+             tidak langsung memuat cookie Google Maps (saran Lighthouse).
+             data-src menyimpan alamat peta sampai tombolnya diklik -->
         <div class="peta">
-          <iframe src="https://maps.google.com/maps?q=-7.2876029,112.8006921&amp;z=18&amp;output=embed"
-                  title="Peta lokasi Laundry Campus" loading="lazy"
-                  referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <button type="button" class="peta-tombol"
+                  data-src="https://maps.google.com/maps?q=-7.2876029,112.8006921&amp;z=18&amp;output=embed">
+            Tampilkan peta
+          </button>
         </div>
         <a href="https://maps.app.goo.gl/JZkxpiPJEREcUaeq7" class="btn btn-kedua btn-penuh" target="_blank" rel="noopener">Buka di Google Maps</a>
       </div>
@@ -76,13 +82,12 @@
     <!-- Footer sama di semua halaman publik (dibuat Yuwand). Kalau perlu diubah, kabari Yuwand. -->
     <div class="footer-isi">
       <div>
-        <p class="footer-nama">Laundry Campus</p>
+        <img src="img/logo.png" alt="Logo Laundry Campus" class="footer-logo" width="800" height="242">
         <p class="footer-tagline">Laundry kiloan dekat ITS.<br>Simpan notanya, lacak cuciannya.</p>
       </div>
       <div>
         <p>Alamat: Jl. Keputih Utara No.75B, Keputih, Kec. Sukolilo, Surabaya</p>
-        <!-- TODO (#8, Yuwand): isi jam tutup dari Bu Dina -->
-        <p>Jam buka: setiap hari mulai sekitar 05.30–06.00 WIB, tutup [–]</p>
+        <p>Jam buka: setiap hari 06.00–20.00 WIB</p>
         <p>TikTok: <a href="https://www.tiktok.com/@laundrycampuskeputihsby" target="_blank" rel="noopener">@laundrycampuskeputihsby</a></p>
         <p><a href="login.html">Masuk pengelola</a></p>
       </div>
