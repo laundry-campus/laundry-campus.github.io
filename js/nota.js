@@ -21,10 +21,18 @@ const rupiah = (n) => "Rp" + n.toLocaleString("id-ID");
 
 // ---------- Dropdown layanan dari koleksi "layanan" ----------
 async function muatLayanan() {
-  const snap = await getDocs(query(collection(db, "layanan"), orderBy("urutan")));
-  daftarLayanan = snap.docs
-    .map((d) => d.data())
-    .filter((l) => l.aktif === true);           // yang nonaktif disembunyikan
+  try {
+    const snap = await getDocs(query(collection(db, "layanan"), orderBy("urutan")));
+    daftarLayanan = snap.docs
+      .map((d) => d.data())
+      .filter((l) => l.aktif === true);         // yang nonaktif disembunyikan
+  } catch (err) {
+    // Koneksi putus / Firestore error: jangan biarkan dropdown nyangkut di "Memuat layanan..."
+    console.error(err);
+    pilihLayanan.innerHTML = '<option value="">Gagal memuat layanan</option>';
+    elHasil.textContent = " Daftar layanan gagal dimuat. Cek internet lalu muat ulang halaman.";
+    return;
+  }
 
   pilihLayanan.innerHTML = '<option value="">-- Pilih layanan --</option>';
 
@@ -119,10 +127,12 @@ function teksNota(n) {
     `Nama: ${n.namaPelanggan}`,
     `Layanan: ${n.jenisLayanan}${n.beratKg ? ` (${n.beratKg} kg)` : ""}`,
     `Total: ${rupiah(n.totalHarga)}`,
+    `Tanggal masuk: ${n.tanggalMasukTeks}`,
     `Perkiraan selesai: ${n.perkiraanSelesaiTeks}`,
+    "Batas ambil: 06.00-20.00 WIB",
     "",
     `Cek status cucian: https://laundry-campus.github.io/lacak.html?nota=${n.nomorNota}`,
-    "Terima kasih 🙏",
+    "Terima kasih.",
   ].join("\n");
 }
 
@@ -155,6 +165,9 @@ form.addEventListener("submit", async (e) => {
     const teks = teksNota({
       ...data,
       nomorNota,
+      tanggalMasukTeks: new Date().toLocaleDateString("id-ID", {   // tanggal hari ini
+        weekday: "long", day: "numeric", month: "long", year: "numeric",
+      }),
       perkiraanSelesaiTeks: tglSelesai.toLocaleDateString("id-ID", {
         weekday: "long", day: "numeric", month: "long", year: "numeric",
       }),
