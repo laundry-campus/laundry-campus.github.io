@@ -17,11 +17,15 @@
 
   <form id="form-nota">
 
+    <label for="nomorNota">Nomor nota kertas</label>
+    <input type="number" id="nomorNota" name="nomorNota" min="0" max="3000" step="1" placeholder="0–3000" required>
+
     <label for="namaPelanggan">Nama pelanggan</label>
     <input type="text" id="namaPelanggan" name="namaPelanggan" required>
 
     <label for="nomorWA">No. WA</label>
-    <input type="tel" id="nomorWA" name="nomorWA" placeholder="08xxxxxxxxxx" required>
+    <input type="tel" id="nomorWA" name="nomorWA" placeholder="08xxxxxxxxxx"
+           pattern="(\+?62|0)8[0-9 \-]{7,14}" title="Contoh: 081234567890" required>
 
     <label for="jenisLayanan">Layanan</label>
     <select id="jenisLayanan" name="jenisLayanan" required>

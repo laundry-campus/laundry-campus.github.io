@@ -4,9 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Layanan &amp; Harga | Laundry Campus</title>
-  <!-- TODO (#7, Rafi): isi deskripsi singkat halaman ini untuk Google (sementara) -->
+  <!-- Deskripsi singkat halaman untuk hasil pencarian Google (#7, Rafi) -->
   <meta name="description" content="Daftar layanan dan harga Laundry Campus Keputih.">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="img/favicon.png">
+  <!-- Pratinjau saat link dibagikan (Open Graph) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Laundry Campus Keputih">
+  <meta property="og:title" content="Layanan &amp; Harga | Laundry Campus">
+  <meta property="og:description" content="Daftar layanan dan harga Laundry Campus Keputih.">
+  <meta property="og:url" content="https://laundry-campus.github.io/layanan.html">
+  <meta property="og:image" content="https://laundry-campus.github.io/img/og-image.png">
 </head>
 <body>
   <!-- Header dan menu ini sama di semua halaman publik.
@@ -29,15 +37,17 @@
 
       <!-- Kiri: judul halaman, stiker promo, tombol WA -->
       <section class="bagian-biru">
-        <p class="label">Menu / Laundry Campus</p>
+        <p class="label">Daftar harga</p>
         <h1>Layanan<br>&amp; Harga</h1>
         <p>Pilih yang cocok dengan cucianmu. Semua pilihan ada dalam satu nota.</p>
 
-        <!-- TODO (#8, Yuwand): isi paket, harga, syarat, dan masa berlaku promo dari Bu Dina -->
+        <!-- Stiker paket ospek (dari poster "Paket Ospek Mahasiswa" di toko) -->
         <div class="stiker-promo">
-          <p class="label">Khusus maba</p>
-          <h3>Promo mahasiswa baru</h3>
-          <p>Paket &amp; harga: [–]<br>Syarat &amp; masa berlaku: [–]</p>
+          <p class="label">Promo</p>
+          <h3>Khusus mahasiswa baru</h3>
+          <p>Paket ospek mulai <strong>Rp10.000</strong>.</p>
+          <!-- Link ke judul kelompok paket di struk (id="paket-ospek") -->
+          <a href="#paket-ospek" class="link-tebal">Lihat rincian paket &rarr;</a>
         </div>
 
         <a href="https://wa.me/6285607000022" class="btn btn-wa btn-penuh" target="_blank" rel="noopener">Tanya lewat WhatsApp</a>
@@ -48,48 +58,109 @@
            Sepakati dulu dengan Radar bagian mana yang diisi lewat JavaScript. -->
       <section class="struk">
         <h2>LAUNDRY CAMPUS</h2>
-        <p class="label">Daftar layanan / Harga [–]</p>
+        <p class="label">Daftar harga</p>
 
-        <!-- TODO (#8, Yuwand): ganti harga [–] dengan harga asli dari Bu Dina -->
+        <h3 class="kelompok-judul">Kiloan</h3>
+        <p class="keterangan">Minimal 5 kg · 1 hari jadi</p>
+        <!-- Tiap layanan: <span> nama di kiri dan <span class="harga"> di kanan (diatur .layanan-nama di CSS) -->
         <ul class="daftar-layanan">
           <li>
-            <p class="layanan-nama"><span>Cuci setrika</span> <span class="harga">[–]</span></p>
-            <p>Kiloan · cuci dan setrika</p>
-            <p class="mono">Lama selesai: 1–2 hari</p>
+            <p class="layanan-nama"><span>Cuci setrika</span> <span class="harga">Rp7.000/kg</span></p>
           </li>
           <li>
-            <p class="layanan-nama"><span>Cuci lipat</span> <span class="harga">[–]</span></p>
-            <p>Kiloan · tanpa setrika</p>
-            <p class="mono">Lama selesai: 1–2 hari</p>
+            <p class="layanan-nama"><span>Cuci lipat</span> <span class="harga">Rp6.000/kg</span></p>
           </li>
           <li>
-            <p class="layanan-nama"><span>Ekspres</span> <span class="harga">[–]</span></p>
-            <p>Cuci dan setrika</p>
-            <p class="mono">Lama selesai: 2–4 jam</p>
+            <p class="layanan-nama"><span>Cuci kering</span> <span class="harga">Rp5.000/kg</span></p>
           </li>
           <li>
-            <p class="layanan-nama"><span>Ekspres lipat</span> <span class="harga">[–]</span></p>
-            <p>Cuci dan lipat</p>
-            <p class="mono">Lama selesai: [–]</p>
+            <p class="layanan-nama"><span>Cuci basah</span> <span class="harga">Rp4.000/kg</span></p>
           </li>
           <li>
-            <p class="layanan-nama"><span>Satuan</span> <span class="harga">[–]</span></p>
-            <p>Selimut, jaket, bed cover</p>
-            <p class="mono">Lama selesai: [–]</p>
-          </li>
-          <li>
-            <p class="layanan-nama"><span>Cuci satuan cepat</span> <span class="harga">[–]</span></p>
-            <p>Dihitung per potong</p>
-            <p class="mono">Lama selesai: [–]</p>
-          </li>
-          <li>
-            <p class="layanan-nama"><span>Antar-jemput</span> <span class="harga">[–]</span></p>
-            <p>Hanya area Keputih · jadwal: [–]</p>
-            <p class="mono">Lama selesai: biasanya 2–3 hari</p>
+            <p class="layanan-nama"><span>Setrika</span> <span class="harga">Rp6.000/kg</span></p>
           </li>
         </ul>
 
-        <p class="keterangan">Harga belum dikonfirmasi dan lama selesai bisa lebih lama kalau sedang antre. Tanyakan sebelum menyerahkan cucian.</p>
+        <h3 class="kelompok-judul">Express kilat</h3>
+        <p class="keterangan">Minimal 4 kg</p>
+        <ul class="daftar-layanan">
+          <li>
+            <p class="layanan-nama"><span>Cuci setrika</span> <span class="harga">Rp45.000–55.000</span></p>
+            <p class="mono">8 jam Rp45.000 · 4 jam Rp55.000</p>
+          </li>
+          <li>
+            <p class="layanan-nama"><span>Cuci lipat</span> <span class="harga">Rp40.000–45.000</span></p>
+            <p class="mono">8 jam Rp40.000 · 4 jam Rp45.000</p>
+          </li>
+          <li>
+            <p class="layanan-nama"><span>Setrika</span> <span class="harga">Rp40.000–45.000</span></p>
+            <p class="mono">8 jam Rp40.000 · 4 jam Rp45.000</p>
+          </li>
+          <li>
+            <p class="layanan-nama"><span>Cuci kering kilat</span> <span class="harga">Rp25.000–45.000</span></p>
+            <p class="mono">4 jam Rp25.000 · 3 jam Rp35.000 · 90 menit Rp45.000</p>
+          </li>
+        </ul>
+
+        <h3 class="kelompok-judul" id="paket-ospek">Paket ospek &amp; almamater</h3>
+        <p class="keterangan">Khusus mahasiswa baru</p>
+        <ul class="daftar-layanan">
+          <li>
+            <p class="layanan-nama"><span>Paket ospek, cuci setrika</span> <span class="harga">Rp25.000</span></p>
+            <p class="mono">Kemeja + celana hitam putih · 2–6 jam</p>
+          </li>
+          <li>
+            <p class="layanan-nama"><span>Kemeja putih, cuci setrika</span> <span class="harga">Rp15.000</span></p>
+            <p class="mono">2–6 jam</p>
+          </li>
+          <li>
+            <p class="layanan-nama"><span>Paket ospek, setrika aja</span> <span class="harga">Rp20.000</span></p>
+            <p class="mono">Kemeja + celana hitam putih · 1–2 jam</p>
+          </li>
+          <li>
+            <p class="layanan-nama"><span>Kemeja, setrika aja</span> <span class="harga">Rp10.000</span></p>
+            <p class="mono">1–2 jam</p>
+          </li>
+          <li>
+            <p class="layanan-nama"><span>Almamater</span> <span class="harga">Rp12.000–20.000</span></p>
+            <p class="mono">Cuci setrika Rp20.000 · cuci lipat Rp15.000 · cuci kering Rp12.000</p>
+          </li>
+        </ul>
+
+        <h3 class="kelompok-judul">Satuan</h3>
+        <p class="keterangan">1 hari jadi · layanan kilat +Rp7.000–10.000</p>
+        <ul class="daftar-harga">
+          <li><span>Sprei 90–120 cm</span> <span class="harga">Rp15.000</span></li>
+          <li><span>Sprei 140–180 cm</span> <span class="harga">Rp18.000</span></li>
+          <li><span>Sprei rumbai</span> <span class="harga">Rp20.000</span></li>
+          <li><span>Selimut tipis</span> <span class="harga">Rp10.000</span></li>
+          <li><span>Selimut sedang</span> <span class="harga">Rp12.000</span></li>
+          <li><span>Selimut besar</span> <span class="harga">Rp15.000</span></li>
+          <li><span>Selimut tebal</span> <span class="harga">Rp20.000</span></li>
+          <li><span>Handuk kecil</span> <span class="harga">Rp10.000</span></li>
+          <li><span>Handuk besar/tebal</span> <span class="harga">Rp15.000</span></li>
+          <li><span>Bedcover kecil</span> <span class="harga">Rp25.000</span></li>
+          <li><span>Bedcover sedang</span> <span class="harga">Rp30.000</span></li>
+          <li><span>Bedcover king tebal</span> <span class="harga">Rp40.000</span></li>
+          <li><span>Jas tipis/tebal</span> <span class="harga">Rp15.000–25.000</span></li>
+          <li><span>Almamater</span> <span class="harga">Rp20.000</span></li>
+          <li><span>Jaket</span> <span class="harga">Rp15.000–25.000</span></li>
+          <li><span>Celana</span> <span class="harga">Rp10.000–15.000</span></li>
+          <li><span>Baju</span> <span class="harga">Rp10.000</span></li>
+          <li><span>Rendam/treatment</span> <span class="harga">Rp10.000–15.000</span></li>
+          <li><span>Softener</span> <span class="harga">Rp2.000</span></li>
+          <li><span>Parfum</span> <span class="harga">Rp5.000</span></li>
+          <li><span>Kresek</span> <span class="harga">Rp1.000</span></li>
+          <li><span>Bantal/guling</span> <span class="harga">Rp15.000–25.000</span></li>
+          <li><span>Boneka kecil/besar</span> <span class="harga">Rp10.000–35.000</span></li>
+          <li><span>Gorden kecil</span> <span class="harga">Rp10.000</span></li>
+          <li><span>Gorden besar/tebal</span> <span class="harga">Rp15.000</span></li>
+          <li><span>Karpet (per meter)</span> <span class="harga">Rp5.000–30.000</span></li>
+          <li><span>Jasa setrika per potong</span> <span class="harga">Rp6.000–10.000</span></li>
+          <li><span>Tas</span> <span class="harga">Rp15.000–30.000</span></li>
+        </ul>
+
+        <p class="keterangan">Antar jemput gratis untuk transaksi minimal Rp20.000 (Senin–Kamis). Bayar di awal, sebelum cucian diproses.</p>
         <a href="lacak.html" class="btn btn-kedua btn-penuh">Lacak cucian</a>
       </section>
 
@@ -100,13 +171,12 @@
     <!-- Footer sama di semua halaman publik (dibuat Yuwand). Kalau perlu diubah, kabari Yuwand. -->
     <div class="footer-isi">
       <div>
-        <p class="footer-nama">Laundry Campus</p>
+        <img src="img/logo.png" alt="Logo Laundry Campus" class="footer-logo" width="800" height="242">
         <p class="footer-tagline">Laundry kiloan dekat ITS.<br>Simpan notanya, lacak cuciannya.</p>
       </div>
       <div>
         <p>Alamat: Jl. Keputih Utara No.75B, Keputih, Kec. Sukolilo, Surabaya</p>
-        <!-- TODO (#8, Yuwand): isi jam tutup dari Bu Dina -->
-        <p>Jam buka: setiap hari mulai sekitar 05.30–06.00 WIB, tutup [–]</p>
+        <p>Jam buka: setiap hari 06.00–20.00 WIB</p>
         <p>TikTok: <a href="https://www.tiktok.com/@laundrycampuskeputihsby" target="_blank" rel="noopener">@laundrycampuskeputihsby</a></p>
         <p><a href="login.html">Masuk pengelola</a></p>
       </div>

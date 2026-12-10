@@ -67,29 +67,24 @@ function isiTotalOtomatis() {
 pilihLayanan.addEventListener("change", isiTotalOtomatis);
 form.beratKg.addEventListener("input", isiTotalOtomatis);
 
-// ---------- Nomor nota otomatis ----------
-function tanggalYMD(t = new Date()) {
-  return `${t.getFullYear()}${String(t.getMonth() + 1).padStart(2, "0")}${String(t.getDate()).padStart(2, "0")}`;
+// ---------- Nomor nota: nomor nota kertas + 4 digit akhir No. WA ----------
+// Contoh: nota kertas 153, WA 081234566789 -> "0153-6789"
+function buatNomorNota(nomorKertas, hp) {
+  const empatAkhir = hp.replace(/\D/g, "").slice(-4);
+  return `${String(Number(nomorKertas)).padStart(4, "0")}-${empatAkhir}`;
 }
 
-// Format masih menunggu keputusan Bu Dina: cukup ubah fungsi ini
-function buatNomor(ymd, urut) {
-  return `LC-${ymd}-${String(urut).padStart(3, "0")}`;
-}
-
-async function simpanNota(data) {
-  const ymd = tanggalYMD();
-  const counterRef = doc(db, "counters", "nota-" + ymd);
+async function simpanNota(nomorNota, data) {
+  const notaRef = doc(db, "nota", nomorNota);
 
   return runTransaction(db, async (tx) => {
-    const snap = await tx.get(counterRef);
-    const urut = (snap.exists() ? snap.data().last : 0) + 1;
-    const nomorNota = buatNomor(ymd, urut);
+    // Cek dulu: nomor ini sudah pernah dipakai? Kalau iya, batal (jangan timpa nota lama)
+    const snap = await tx.get(notaRef);
+    if (snap.exists()) throw new Error("NOMOR_DIPAKAI");
+
     const waktuTahap = { diterima: serverTimestamp() };
 
-    tx.set(counterRef, { last: urut });
-
-    tx.set(doc(db, "nota", nomorNota), {
+    tx.set(notaRef, {
       nomorNota,
       ...data,
       tanggalMasuk: serverTimestamp(),
@@ -107,8 +102,6 @@ async function simpanNota(data) {
       waktuTahap,
       perkiraanSelesai: data.perkiraanSelesai,
     });
-
-    return nomorNota;
   });
 }
 
@@ -150,11 +143,13 @@ form.addEventListener("submit", async (e) => {
     catatan: form.catatan.value.trim(),
   };
 
+  const nomorNota = buatNomorNota(form.nomorNota.value, form.nomorWA.value);
+
   btnSimpan.disabled = true;
   btnWA.style.display = "none";
   elHasil.textContent = "Menyimpan...";
   try {
-    const nomorNota = await simpanNota(data);
+    await simpanNota(nomorNota, data);
     elHasil.textContent = ` Nota ${nomorNota} tersimpan.`;
 
     const teks = teksNota({
@@ -172,7 +167,9 @@ form.addEventListener("submit", async (e) => {
     elInfoMinimal.textContent = "";
   } catch (err) {
     console.error(err);
-    elHasil.textContent = " Gagal menyimpan nota. Cek Console (F12).";
+    elHasil.textContent = err.message === "NOMOR_DIPAKAI"
+      ? ` Nota ${nomorNota} sudah ada. Cek lagi nomor nota kertasnya.`
+      : " Gagal menyimpan nota. Cek Console (F12).";
   } finally {
     btnSimpan.disabled = false;
   }

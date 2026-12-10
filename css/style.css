@@ -10,6 +10,8 @@
 @import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=JetBrains+Mono:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap");
 
 /* ===== 1. Warna, font, dan ukuran (dari desain Figma v2) ===== */
+/* :root berisi variabel CSS. Nilainya ditulis sekali di sini, lalu dipakai dengan var(--nama).
+   Kalau warna diganti di sini, semua bagian yang memakainya ikut berubah. */
 :root {
   /* Palet utama v2 */
   --biru: #1e4e9a;          /* latar biru (hero, footer), link */
@@ -125,7 +127,7 @@ img {
 
 /* .btn: tombol utama kuning bergaris tinta dengan bayangan tegas */
 .btn {
-  display: inline-flex;
+  display: inline-flex;      /* isi tombol bisa ditengahkan atas-bawah dan kiri-kanan */
   align-items: center;
   justify-content: center;
   gap: 8px;
@@ -185,6 +187,7 @@ img {
   font-size: 16px;                 /* 16 px supaya HP tidak otomatis zoom saat mengetik */
 }
 
+/* :focus = saat kolom sedang dipilih atau diketik. Garis kuning membantu pengguna keyboard tahu posisinya */
 .form-group input:focus,
 .form-group select:focus,
 .form-group textarea:focus {
@@ -279,8 +282,8 @@ img {
 }
 
 .daftar-harga li {
-  display: flex;
-  justify-content: space-between;
+  display: flex;                     /* isi <li> disusun ke samping */
+  justify-content: space-between;    /* nama ke kiri, harga ke kanan */
   gap: 12px;
   padding: 8px 0;
 }
@@ -288,7 +291,7 @@ img {
 .harga {
   font-family: var(--font-angka);
   font-weight: 700;
-  white-space: nowrap;
+  white-space: nowrap;       /* harga tidak boleh terpotong ke baris baru */
 }
 
 /* .checklist: daftar dengan kotak centang kosong di depan tiap baris */
@@ -303,6 +306,8 @@ img {
   padding: 6px 0 6px 28px;
 }
 
+/* ::before membuat kotak centang dari CSS (tanpa gambar).
+   position: absolute menempatkannya di kiri <li>, karena <li> memakai position: relative */
 .checklist li::before {
   content: "";
   position: absolute;
@@ -326,7 +331,9 @@ img {
   box-shadow: var(--bayangan);
 }
 
-/* Gerigi: deretan segitiga kecil dibuat dengan gradasi berulang */
+/* Gerigi: deretan segitiga kecil dibuat dengan gradasi berulang.
+   Dua gradasi miring (135deg dan 225deg) membentuk segitiga 12 x 10 px, lalu diulang ke samping (repeat-x).
+   "0 0 / 12px 10px" artinya posisi / ukuran tiap segitiga. */
 .struk::after {
   content: "";
   position: absolute;
@@ -412,6 +419,7 @@ img {
   white-space: nowrap;
 }
 
+/* @keyframes: langkah animasi. Dari posisi awal, .pita-isi digeser ke kiri sejauh setengah lebarnya */
 @keyframes pita-jalan {
   from {
     transform: translateX(0);
@@ -428,28 +436,9 @@ img {
   }
 }
 
-/* .foto-placeholder: kotak pengganti foto/peta sebelum foto asli ada */
-.foto-placeholder {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  min-height: 200px;
-  margin-bottom: 16px;
-  padding: 20px;
-  border: var(--tepi);
-  border-radius: var(--sudut);
-  background-color: var(--kertas);
-  color: var(--tinta);       /* tetap gelap walaupun diletakkan di .bagian-biru */
-}
-
-/* Kalau dipakai bersama .kotak-kuning (contoh: peta), latarnya kuning muda */
-.foto-placeholder.kotak-kuning {
-  background-color: var(--kuning-muda);
-}
-
 /* .wa-melayang: tombol WA bulat di kanan bawah layar, khusus HP */
 .wa-melayang {
-  position: fixed;
+  position: fixed;           /* menempel di layar walaupun halaman di-scroll */
   right: 16px;
   bottom: 16px;
   z-index: 20;               /* selalu di atas isi halaman */
@@ -573,10 +562,15 @@ img {
   color: var(--putih);
 }
 
-.footer-nama {
-  font-family: var(--font-judul);
-  font-size: 28px;
-  font-weight: 700;
+/* Logo toko di footer, tampil seperti stiker.
+   Pakai filter drop-shadow (bukan box-shadow) supaya bayangan ikut bentuk logo yang miring di kanan. */
+.footer-logo {
+  display: block;
+  width: 220px;
+  max-width: 100%;
+  height: auto;
+  margin-bottom: 16px;
+  filter: drop-shadow(4px 4px 0 var(--tinta));
 }
 
 .footer .footer-tagline {
@@ -584,6 +578,8 @@ img {
 }
 
 /* ===== 7. Layar laptop (lebar 768 px ke atas) ===== */
+/* @media: aturan di dalam blok ini hanya berlaku kalau lebar layar minimal 768 px.
+   Aturan untuk HP di atas tetap berlaku, dan yang ditulis di sini menimpanya. */
 @media (min-width: 768px) {
   .container {
     padding: 48px 32px;
@@ -631,7 +627,7 @@ img {
 
   .footer-isi {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr 1fr;    /* dua kolom sama lebar (fr = bagian dari ruang yang tersisa) */
     gap: 32px;
     max-width: 1184px;
     margin: 0 auto;
@@ -662,11 +658,26 @@ img {
   box-shadow: var(--bayangan);
 }
 
-.peta iframe {
+.peta iframe,
+.peta-tombol {
   display: block;
   width: 100%;
   height: 300px;
   border: 0;
+}
+
+/* Tombol pengganti peta sebelum diklik */
+.peta-tombol {
+  font: inherit;
+  font-weight: 700;
+  color: var(--tinta);
+  background-color: var(--kertas);
+  cursor: pointer;
+}
+
+.peta-tombol:hover,
+.peta-tombol:focus-visible {
+  text-decoration: underline;
 }
 
 /* Tombol di dalam blok biru diberi jarak dari teks di atasnya */
@@ -674,8 +685,8 @@ img {
   margin-top: 24px;
 }
 
-/* Di HP isi .grid-2 bertumpuk dengan jarak 32 px.
-   Elemen terakhir di .grid-2 dan di blok biru tidak perlu jarak bawah. */
+/* Di HP isi .grid-2 bertumpuk dengan jarak 32 px (> * artinya semua anak langsung dari .grid-2).
+   Elemen terakhir (:last-child) di .grid-2 dan di blok biru tidak perlu jarak bawah. */
 .grid-2 > * {
   margin-bottom: 32px;
 }
@@ -751,6 +762,23 @@ img {
   font-size: 15px;
 }
 
+/* Layanan: judul tiap kelompok harga (Kiloan, Express kilat, Paket, Satuan) */
+.kelompok-judul {
+  margin: 28px 0 2px;
+}
+
+/* "+" artinya .keterangan yang letaknya tepat setelah .kelompok-judul */
+.kelompok-judul + .keterangan {
+  margin: 0;
+}
+
+/* Daftar satuan di halaman Layanan memakai .daftar-harga, diberi garis atas-bawah (hanya di halaman Layanan) */
+.layanan .daftar-harga {
+  margin: 12px 0 16px;
+  border-top: 2px dashed var(--tinta);
+  border-bottom: 2px dashed var(--tinta);
+}
+
 /* Catatan tepat di bawah daftar layanan diberi jarak dari tombol Lacak */
 .daftar-layanan + .keterangan {
   margin-bottom: 20px;
@@ -815,7 +843,7 @@ img {
 
   .grid-2 {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr 1fr;    /* dua kolom sama lebar */
     gap: 32px;
     align-items: start;
   }
@@ -824,19 +852,18 @@ img {
     margin-bottom: 0;
   }
 
-  .peta iframe {
+  .peta iframe,
+  .peta-tombol {
     height: 400px;
   }
 
-  /* Hero dibagi 3 area: teks dan foto di kiri, kartu lacak di kanan */
+  /* Hero dibagi 2 area: teks (dan stiker) di kiri, kartu lacak di kanan */
   .hero {
     display: grid;
-    grid-template-columns: 1.6fr 1fr;
-    grid-template-areas:
-      "teks lacak"
-      "foto lacak";
+    grid-template-columns: 1.6fr 1fr;  /* kolom teks lebih lebar dari kolom kartu */
+    grid-template-areas: "teks lacak"; /* nama area, dipakai oleh grid-area di bawah */
     column-gap: 48px;
-    align-items: start;
+    align-items: center;
   }
 
   .hero-teks {
@@ -846,10 +873,6 @@ img {
   .hero-lacak {
     grid-area: lacak;
     margin-bottom: 10px;
-  }
-
-  .hero-foto {
-    grid-area: foto;
   }
 
   .hero h1 {
@@ -879,5 +902,51 @@ img {
   .kotak-ragu .btn {
     width: auto;               /* di laptop tombol tidak perlu selebar kotak */
     margin-top: 0;
+  }
+}
+
+/* Beranda: testimoni pelanggan (ulasan Google Maps). Di HP bertumpuk, di laptop 3 kolom */
+.testimoni {
+  margin-top: 48px;
+}
+
+.testimoni-daftar {
+  display: grid;
+  gap: 24px;
+}
+
+.kartu-testimoni {
+  margin: 0;
+  padding: 20px;
+  border: var(--tepi);
+  border-radius: var(--sudut);
+  background-color: var(--kertas);
+  box-shadow: var(--bayangan);
+}
+
+.kartu-testimoni .bintang {
+  margin: 0 0 8px;
+  color: var(--kuning);
+  letter-spacing: 0.1em;
+  -webkit-text-stroke: 1px var(--tinta);   /* bintang kuning bergaris tinta, seperti stiker */
+}
+
+.kartu-testimoni blockquote {
+  margin: 0 0 12px;
+}
+
+.kartu-testimoni figcaption {
+  font-weight: 700;
+}
+
+.kartu-testimoni figcaption .mono {
+  font-weight: 400;
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  .testimoni-daftar {
+    grid-template-columns: repeat(3, 1fr);   /* tiga kolom sama lebar */
+    align-items: start;
   }
 }
