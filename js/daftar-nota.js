@@ -62,7 +62,9 @@ function buatItem(nomorNota, n) {
     item.append(" ", tombol);
     }
 
-    item.append(document.createElement("hr")).className = "garis-putus";
+    const garis = document.createElement("hr");
+    garis.className = "garis-putus";
+    item.append(garis);
     return item;
 }
 
