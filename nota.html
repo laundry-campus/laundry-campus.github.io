@@ -9,48 +9,83 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <main class="container">
-  <header>
-    <h1>Nota Baru</h1>
-    <button type="button" id="btn-logout">Keluar</button>
+  <header class="header">
+    <a href="index.html" class="logo">Laundry <span class="logo-stiker">Campus</span></a>
+    <button type="button" id="btn-logout" class="btn btn-kedua">Keluar</button>
   </header>
 
-  <form id="form-nota">
+  <main class="container">
+    <div class="grid-2">
 
-    <label for="nomorNota">Nomor nota kertas</label>
-    <input type="number" id="nomorNota" name="nomorNota" min="0" max="3000" step="1" placeholder="0–3000" required>
+      <!-- Kiri: form nota baru (id dan name dipakai nota.js, jangan diubah) -->
+      <section class="bagian-biru">
+        <p class="label">Pengelola / Nota baru</p>
+        <h1>Nota Baru</h1>
 
-    <label for="namaPelanggan">Nama pelanggan</label>
-    <input type="text" id="namaPelanggan" name="namaPelanggan" required>
+        <form id="form-nota">
+          <div class="form-group">
+            <label for="nomorNota">Nomor nota kertas</label>
+            <input type="number" id="nomorNota" name="nomorNota" min="0" max="3000" step="1" placeholder="0–3000" required>
+          </div>
 
-    <label for="nomorWA">No. WA</label>
-    <input type="tel" id="nomorWA" name="nomorWA" placeholder="08xxxxxxxxxx"
-           pattern="(\+?62|0)8[0-9 \-]{7,14}" title="Contoh: 081234567890" required>
+          <div class="form-group">
+            <label for="namaPelanggan">Nama pelanggan</label>
+            <input type="text" id="namaPelanggan" name="namaPelanggan" required>
+          </div>
 
-    <label for="jenisLayanan">Layanan</label>
-    <select id="jenisLayanan" name="jenisLayanan" required>
-      <option value="">Memuat layanan...</option>
-    </select>
+          <div class="form-group">
+            <label for="nomorWA">No. WA</label>
+            <input type="tel" id="nomorWA" name="nomorWA" placeholder="08xxxxxxxxxx"pattern="(\+?62|0)8[0-9 \-]{7,14}" title="Contoh: 081234567890" required>
+          </div>
 
-    <label for="beratKg">Berat (kg)</label>
-    <input type="number" id="beratKg" name="beratKg" min="0.1" step="0.1">
-    <small id="info-minimal"></small>
+          <div class="form-group">
+            <label for="jenisLayanan">Layanan</label>
+            <select id="jenisLayanan" name="jenisLayanan" required>
+              <option value="">Memuat layanan...</option>
+            </select>
+          </div>
 
-    <label for="totalHarga">Total (Rp)</label>
-<input type="number" id="totalHarga" name="totalHarga" min="0" step="1" required>
-    <label for="perkiraanSelesai">Perkiraan selesai</label>
-    <input type="date" id="perkiraanSelesai" name="perkiraanSelesai" required>
+          <div class="form-group">
+            <label for="beratKg">Berat (kg)</label>
+            <input type="number" id="beratKg" name="beratKg" min="0.1" step="0.1">
+            <small id="info-minimal"></small>
+          </div>
 
-    <label for="catatan">Catatan (opsional)</label>
-    <textarea id="catatan" name="catatan" rows="2"></textarea>
+          <div class="form-group">
+            <label for="totalHarga">Total (Rp)</label>
+            <input type="number" id="totalHarga" name="totalHarga" min="0" step="1" required>
+          </div>
 
-    <button type="submit" id="btn-simpan">Simpan Nota</button>
-  </form>
+          <div class="form-group">
+            <label for="perkiraanSelesai">Perkiraan selesai</label>
+            <input type="date" id="perkiraanSelesai" name="perkiraanSelesai" required>
+          </div>
 
-     <p id="hasil-nota"></p>
-  <a id="btn-wa" class="btn" target="_blank" rel="noopener" style="display:none">Kirim nota via WA</a>
-</main>
+          <div class="form-group">
+            <label for="catatan">Catatan (opsional)</label>
+            <textarea id="catatan" name="catatan" rows="2"></textarea>
+          </div>
 
-<script type="module" src="js/nota.js"></script>
+          <button type="submit" id="btn-simpan" class="btn btn-penuh">Simpan Nota</button>
+        </form>
+
+        <p id="hasil-nota"></p>
+        <a id="btn-wa" class="btn btn-wa btn-penuh" target="_blank" rel="noopener" style="display:none">Kirim nota via WA</a>
+      </section>
+
+      <!-- Kanan: daftar nota (diisi js/daftar-nota.js, #5) -->
+      <section id="daftar-nota" class="struk">
+        <p class="label">Daftar nota</p>
+        <h2>Semua nota</h2>
+        <hr class="garis-putus">
+        <div id="isi-daftar-nota"></div>
+        <p id="pesan-daftar" class="keterangan">Memuat daftar nota...</p>
+      </section>
+
+    </div>
+  </main>
+
+  <script type="module" src="js/nota.js"></script>
+  <script type="module" src="js/daftar-nota.js"></script>
 </body>
 </html>
