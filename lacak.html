@@ -4,11 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Lacak Cucian | Laundry Campus</title>
-  <!-- TODO (#7, Rafi): isi deskripsi singkat halaman ini untuk Google -->
   <meta name="description" content="Cek status cucianmu di Laundry Campus Keputih cukup dengan nomor nota digital. Tanpa akun, tanpa login.">
   <link rel="stylesheet" href="css/style.css">
   <link rel="icon" href="img/favicon.png">
-  <!-- Pratinjau saat link dibagikan (Open Graph) -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Laundry Campus Keputih">
   <meta property="og:title" content="Lacak Cucian | Laundry Campus">
@@ -32,9 +30,6 @@
   </header>
 
   <main class="container">
-    <!-- TODO (#6, Rafi): form isi nomor nota dan tempat menampilkan hasil status -->
-    <!-- TODO (#7, Rafi): pesan error kalau nomor nota kosong atau formatnya salah -->
-
     <!-- Di HP bertumpuk, di laptop 2 kolom: form di kiri, hasil di kanan -->
     <div class="grid-2">
 
@@ -48,9 +43,10 @@
         <form id="form-lacak" novalidate>
           <div class="form-group">
             <label for="nomor-nota">Nomor nota</label>
-            <input id="nomor-nota" type="text" name="nota" placeholder="Tulis nomor nota" autocomplete="off">
+            <input id="nomor-nota" type="text" name="nota" placeholder="Contoh: 0153-6789" autocomplete="off">
             <!-- Pesan error muncul di sini -->
             <p id="error-nota" class="pesan-error"></p>
+            <p class="keterangan">Lihat nomor nota di pesan WhatsApp dari kami.</p>
           </div>
           <button type="submit" class="btn btn-penuh">Lacak cucian</button>
         </form>
