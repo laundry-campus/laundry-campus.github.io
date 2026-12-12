@@ -10,11 +10,47 @@
 </head>
 <body>
   <main class="container">
-    <!-- TODO (#4, Radar): form nota baru dan tombol logout -->
-    <!-- TODO (#5, Radar): daftar nota dan tombol ubah status -->
-    <!-- TODO (#10, Radar, kalau sempat): kelola harga dan promo, boleh di halaman terpisah -->
-  </main>
+  <header>
+    <h1>Nota Baru</h1>
+    <button type="button" id="btn-logout">Keluar</button>
+  </header>
 
-  <script type="module" src="js/nota.js"></script>
+  <form id="form-nota">
+
+    <label for="nomorNota">Nomor nota kertas</label>
+    <input type="number" id="nomorNota" name="nomorNota" min="0" max="3000" step="1" placeholder="0–3000" required>
+
+    <label for="namaPelanggan">Nama pelanggan</label>
+    <input type="text" id="namaPelanggan" name="namaPelanggan" required>
+
+    <label for="nomorWA">No. WA</label>
+    <input type="tel" id="nomorWA" name="nomorWA" placeholder="08xxxxxxxxxx"
+           pattern="(\+?62|0)8[0-9 \-]{7,14}" title="Contoh: 081234567890" required>
+
+    <label for="jenisLayanan">Layanan</label>
+    <select id="jenisLayanan" name="jenisLayanan" required>
+      <option value="">Memuat layanan...</option>
+    </select>
+
+    <label for="beratKg">Berat (kg)</label>
+    <input type="number" id="beratKg" name="beratKg" min="0.1" step="0.1">
+    <small id="info-minimal"></small>
+
+    <label for="totalHarga">Total (Rp)</label>
+<input type="number" id="totalHarga" name="totalHarga" min="0" step="1" required>
+    <label for="perkiraanSelesai">Perkiraan selesai</label>
+    <input type="date" id="perkiraanSelesai" name="perkiraanSelesai" required>
+
+    <label for="catatan">Catatan (opsional)</label>
+    <textarea id="catatan" name="catatan" rows="2"></textarea>
+
+    <button type="submit" id="btn-simpan">Simpan Nota</button>
+  </form>
+
+     <p id="hasil-nota"></p>
+  <a id="btn-wa" class="btn" target="_blank" rel="noopener" style="display:none">Kirim nota via WA</a>
+</main>
+
+<script type="module" src="js/nota.js"></script>
 </body>
 </html>

@@ -29,7 +29,6 @@ export { db, auth };
 //
 // 1. nota/{nomorNota}
 //    Nota lengkap untuk pemilik dan karyawan yang diberi akses.
-//    ID dokumen menggunakan nomor nota unik, acak, dan sulit ditebak.
 //
 //    nomorNota         : string
 //    namaPelanggan     : string
