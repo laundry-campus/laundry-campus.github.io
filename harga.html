@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harga &amp; Promo | Laundry Campus</title>
+    <!-- Halaman pengelola tidak perlu muncul di Google -->
+    <meta name="robots" content="noindex">
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Gaya khusus halaman ini (sama dengan tab di nota.html), supaya style.css tidak diubah -->
+    <style>
+        .tab-nota,
+        .panel-nota { width: 100%; max-width: 720px; margin-inline: auto; }
+        .tab-nota { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+        .panel-nota + .panel-nota { margin-top: 24px; }
+
+        /* Satu layanan = satu kotak, dipisah garis putus-putus */
+        .form-layanan { padding: 16px 0; border-bottom: 2px dashed currentColor; }
+        .form-layanan h4 { margin: 0 0 12px; font-size: 1.05rem; }
+        /* Kotak centang tidak ikut lebar 100% seperti kolom isian lain */
+        .panel-nota input[type="checkbox"] { width: 22px; height: 22px; min-height: 22px; margin: 0 8px 0 0; vertical-align: middle; }
+        .form-layanan .form-group { margin-bottom: 12px; }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <a href="index.html" class="logo">Laundry <span class="logo-stiker">Campus</span></a>
+        <button type="button" id="btn-logout" class="btn btn-kedua">Keluar</button>
+    </header>
+
+    <main class="container">
+        <!-- Menu pengelola yang sama dengan nota.html; tab aktif berwarna kuning (.btn) -->
+        <nav class="tab-nota" aria-label="Menu pengelola">
+            <a href="nota.html#nota-baru" class="btn btn-kedua">Nota baru</a>
+            <a href="nota.html#daftar" class="btn btn-kedua">Cari nota</a>
+            <a href="harga.html" class="btn" aria-current="page">Harga &amp; promo</a>
+        </nav>
+
+        <!-- Promo: tampil sebagai stiker kuning di halaman Layanan & Harga (dokumen pengaturan/promo) -->
+        <section class="bagian-biru panel-nota">
+            <p class="label">Pengelola / Promo</p>
+            <h1>Promo</h1>
+
+            <form id="form-promo">
+                <div class="form-group">
+                    <label for="promoJudul">Judul promo</label>
+                    <input type="text" id="promoJudul" name="judul" maxlength="60" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="promoTeks">Isi promo</label>
+                    <textarea id="promoTeks" name="teks" rows="2" maxlength="200" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label><input type="checkbox" id="promoAktif" name="aktif"> Tampilkan promo di halaman Layanan</label>
+                </div>
+
+                <button type="submit" class="btn btn-penuh">Simpan promo</button>
+            </form>
+            <p id="hasil-promo"></p>
+        </section>
+
+        <!-- Daftar harga: satu form kecil per layanan, diisi js/harga.js dari koleksi "layanan" -->
+        <section class="struk panel-nota">
+            <p class="label">Pengelola / Daftar harga</p>
+            <h2>Daftar harga</h2>
+            <p class="keterangan">Ubah harga lalu tekan Simpan di layanan itu. Isi "Harga sampai" hanya kalau harganya
+                rentang (contoh 45000 sampai 55000), kosongkan kalau tidak.</p>
+            <hr class="garis-putus">
+            <p id="hasil-layanan" class="keterangan">Memuat layanan...</p>
+            <div id="daftar-layanan"></div>
+        </section>
+    </main>
+
+    <!-- Cetakan satu layanan, disalin js/harga.js untuk tiap layanan -->
+    <template id="cetakan-layanan">
+        <form class="form-layanan">
+            <h4 class="nama-layanan"></h4>
+            <div class="form-group">
+                <label>Harga (Rp) <input type="number" name="harga" min="0" step="1" required></label>
+            </div>
+            <div class="form-group">
+                <label>Harga sampai (Rp, opsional) <input type="number" name="hargaSampai" min="0" step="1"></label>
+            </div>
+            <div class="form-group">
+                <label>Keterangan kecil (opsional) <input type="text" name="keterangan" maxlength="100"></label>
+            </div>
+            <div class="form-group">
+                <label><input type="checkbox" name="aktif"> Tampilkan di halaman Layanan</label>
+            </div>
+            <button type="submit" class="btn">Simpan</button>
+            <small class="hasil-simpan"></small>
+        </form>
+    </template>
+
+    <script type="module" src="js/harga.js"></script>
+</body>
+</html>

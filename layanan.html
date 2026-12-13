@@ -42,10 +42,11 @@
         <p>Pilih yang cocok dengan cucianmu. Semua pilihan ada dalam satu nota.</p>
 
         <!-- Stiker paket ospek (dari poster "Paket Ospek Mahasiswa" di toko) -->
-        <div class="stiker-promo">
+        <!-- id promo-*: diisi js/layanan.js dari Firestore (pengaturan/promo), teks di sini cadangan kalau gagal dimuat -->
+        <div class="stiker-promo" id="promo">
           <p class="label">Promo</p>
-          <h3>Khusus mahasiswa baru</h3>
-          <p>Paket ospek mulai <strong>Rp10.000</strong>.</p>
+          <h3 id="promo-judul">Khusus mahasiswa baru</h3>
+          <p id="promo-teks">Paket ospek mulai <strong>Rp10.000</strong>.</p>
           <!-- Link ke judul kelompok paket di struk (id="paket-ospek") -->
           <a href="#paket-ospek" class="link-tebal">Lihat rincian paket &rarr;</a>
         </div>
@@ -54,8 +55,9 @@
       </section>
 
       <!-- Kanan: satu struk panjang berisi semua layanan -->
-      <!-- Catatan (#10, Radar): kalau fitur kelola harga jadi dibuat, daftar ini diisi dari database.
-           Sepakati dulu dengan Radar bagian mana yang diisi lewat JavaScript. -->
+      <!-- (#10, Radar) Isi tiap <ul data-kategori> diganti js/layanan.js dari koleksi "layanan" di Firestore.
+           Judul kelompok dan keterangan tetap ditulis di sini. Daftar yang tertulis di bawah jadi cadangan
+           kalau Firestore gagal dimuat. -->
       <section class="struk">
         <h2>LAUNDRY CAMPUS</h2>
         <p class="label">Daftar harga</p>
@@ -63,7 +65,7 @@
         <h3 class="kelompok-judul">Kiloan</h3>
         <p class="keterangan">Minimal 5 kg · 1 hari jadi</p>
         <!-- Tiap layanan: <span> nama di kiri dan <span class="harga"> di kanan (diatur .layanan-nama di CSS) -->
-        <ul class="daftar-layanan">
+        <ul class="daftar-layanan" data-kategori="kiloan">
           <li>
             <p class="layanan-nama"><span>Cuci setrika</span> <span class="harga">Rp7.000/kg</span></p>
           </li>
@@ -83,7 +85,7 @@
 
         <h3 class="kelompok-judul">Express kilat</h3>
         <p class="keterangan">Minimal 4 kg</p>
-        <ul class="daftar-layanan">
+        <ul class="daftar-layanan" data-kategori="kilat">
           <li>
             <p class="layanan-nama"><span>Cuci setrika</span> <span class="harga">Rp45.000–55.000</span></p>
             <p class="mono">8 jam Rp45.000 · 4 jam Rp55.000</p>
@@ -104,7 +106,7 @@
 
         <h3 class="kelompok-judul" id="paket-ospek">Paket ospek &amp; almamater</h3>
         <p class="keterangan">Khusus mahasiswa baru</p>
-        <ul class="daftar-layanan">
+        <ul class="daftar-layanan" data-kategori="paket">
           <li>
             <p class="layanan-nama"><span>Paket ospek, cuci setrika</span> <span class="harga">Rp25.000</span></p>
             <p class="mono">Kemeja + celana hitam putih · 2–6 jam</p>
@@ -129,7 +131,7 @@
 
         <h3 class="kelompok-judul">Satuan</h3>
         <p class="keterangan">1 hari jadi · layanan kilat +Rp7.000–10.000</p>
-        <ul class="daftar-harga">
+        <ul class="daftar-harga" data-kategori="satuan">
           <li><span>Sprei 90–120 cm</span> <span class="harga">Rp15.000</span></li>
           <li><span>Sprei 140–180 cm</span> <span class="harga">Rp18.000</span></li>
           <li><span>Sprei rumbai</span> <span class="harga">Rp20.000</span></li>
@@ -186,5 +188,6 @@
   </footer>
 
   <script src="js/menu.js"></script>
+  <script type="module" src="js/layanan.js"></script>
 </body>
 </html>
