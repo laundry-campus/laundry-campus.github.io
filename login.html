@@ -7,13 +7,31 @@
   <!-- Halaman pengelola tidak perlu muncul di Google -->
   <meta name="robots" content="noindex">
   <link rel="stylesheet" href="css/style.css">
+  <!-- Posisi kartu login: di tengah layar dan agak turun. Khusus halaman ini, jadi style.css tidak diubah -->
+  <style>
+    .login-tengah {
+      min-height: 70vh;          /* tinggi area login, kartu ditaruh di tengahnya */
+      display: grid;
+      place-items: center;
+      padding: 32px 16px;
+    }
+    .login-tengah .struk {
+      width: 100%;
+    }
+  </style>
 </head>
 <body>
-  <main class="container">
-    <section class="bagian-biru">
+  <!-- Header: hanya logo di pojok kiri atas (tanpa menu) -->
+  <header class="header">
+    <a href="index.html" class="logo">Laundry <span class="logo-stiker">Campus</span></a>
+  </header>
+
+  <main class="container login-tengah">
+    <section class="struk">
       <p class="label">Pengelola / Login</p>
       <h1>Masuk<br>pengelola.</h1>
 
+      <!-- id dan name dipakai auth.js, jangan diubah -->
       <form id="form-login">
         <div class="form-group">
           <label for="email">Email</label>
@@ -32,6 +50,21 @@
       <p><a href="index.html" class="link-tebal">&larr; Kembali ke Beranda</a></p>
     </section>
   </main>
+
+  <footer class="footer">
+    <div class="footer-isi">
+      <div>
+        <img src="img/logo.png" alt="Logo Laundry Campus" class="footer-logo" width="800" height="242">
+        <p class="footer-tagline">Laundry kiloan dekat ITS.<br>Simpan notanya, lacak cuciannya.</p>
+      </div>
+      <div>
+        <p>Alamat: Jl. Keputih Utara No.75B, Keputih, Kec. Sukolilo, Surabaya</p>
+        <p>Jam buka: setiap hari 06.00–20.00 WIB</p>
+        <p>TikTok: <a href="https://www.tiktok.com/@laundrycampuskeputihsby" target="_blank" rel="noopener">@laundrycampuskeputihsby</a></p>
+        <p>Anda berada di dalam Halaman Pengelola
+      </div>
+    </div>
+  </footer>
 
   <script type="module" src="js/auth.js"></script>
 </body>

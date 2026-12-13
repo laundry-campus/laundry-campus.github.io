@@ -1,8 +1,3 @@
-// js/validasi.js - Rafi (#7)
-// Fungsi cek isian form. Dipakai di lacak.js (Rafi) dan nota.js (Radar).
-// Setiap fungsi mengembalikan teks pesan error, atau "" kalau isiannya benar.
-
-// Format nomor nota: huruf besar, angka, atau "-", panjang 4–30 karakter (contoh: 0153-6789)
 const FORMAT_NOTA = /^[A-Z0-9-]{4,30}$/;
 
 export function cekNomorNota(teks) {

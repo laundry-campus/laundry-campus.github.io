@@ -1,91 +1,168 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nota | Laundry Campus</title>
-  <!-- Halaman pengelola tidak perlu muncul di Google -->
-  <meta name="robots" content="noindex">
-  <link rel="stylesheet" href="css/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nota | Laundry Campus</title>
+    <!-- Halaman pengelola tidak perlu muncul di Google -->
+    <meta name="robots" content="noindex">
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Gaya khusus halaman ini, supaya style.css tidak diubah -->
+    <style>
+        /* Tab dan panel */
+        .tab-nota,
+        .panel-nota { width: 100%; max-width: 720px; margin-inline: auto; }
+        .tab-nota { display: flex; gap: 12px; margin-bottom: 16px; }
+
+        /* Tombol filter dan kotak cari */
+        #daftar-nota .form-group { margin-bottom: 20px; }
+        #daftar-nota .filter-status {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 12px;
+            margin-bottom: 28px;
+        }
+
+        /* Satu nota = satu kotak */
+        #isi-daftar-nota article {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px 14px;
+            padding: 14px 16px;
+            margin-bottom: 14px;
+            background: #ffffff;
+            border: 2px solid #14213d;
+            border-radius: 8px;
+        }
+        #isi-daftar-nota article > p,
+        #isi-daftar-nota article > ul { flex-basis: 100%; margin: 0; }
+        #isi-daftar-nota article > hr { display: none; }
+        #isi-daftar-nota article > p.label {
+            font-size: 1.15rem;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+        }
+        #isi-daftar-nota article > p:nth-of-type(2) { font-weight: 700; }
+    </style>
 </head>
 <body>
-  <header class="header">
-    <a href="index.html" class="logo">Laundry <span class="logo-stiker">Campus</span></a>
-    <button type="button" id="btn-logout" class="btn btn-kedua">Keluar</button>
-  </header>
+    <header class="header">
+        <a href="index.html" class="logo">Laundry <span class="logo-stiker">Campus</span></a>
+        <button type="button" id="btn-logout" class="btn btn-kedua">Keluar</button>
+    </header>
 
-  <main class="container">
-    <div class="grid-2">
+    <main class="container">
+        <!-- Tab aktif berwarna kuning (.btn), tab lain putih (.btn-kedua) -->
+        <nav class="tab-nota" aria-label="Menu nota">
+            <a href="#nota-baru" data-tab="nota-baru" class="btn">Nota baru</a>
+            <a href="#daftar" data-tab="daftar" class="btn btn-kedua">Cari nota</a>
+        </nav>
 
-      <!-- Kiri: form nota baru (id dan name dipakai nota.js, jangan diubah) -->
-      <section class="bagian-biru">
-        <p class="label">Pengelola / Nota baru</p>
-        <h1>Nota Baru</h1>
+        <!-- Tab 1: Nota baru (id dan name dipakai nota.js, jangan diubah) -->
+        <section id="panel-nota-baru" class="bagian-biru panel-nota">
+            <p class="label">Pengelola / Nota baru</p>
+            <h1>Nota Baru</h1>
 
-        <form id="form-nota">
-          <div class="form-group">
-            <label for="nomorNota">Nomor nota kertas</label>
-            <input type="number" id="nomorNota" name="nomorNota" min="0" max="3000" step="1" placeholder="0–3000" required>
-          </div>
+            <form id="form-nota">
+                <div class="form-group">
+                    <label for="nomorNota">Nomor nota kertas</label>
+                    <input type="number" id="nomorNota" name="nomorNota" min="0" max="3000" step="1" placeholder="0–3000" required>
+                </div>
 
-          <div class="form-group">
-            <label for="namaPelanggan">Nama pelanggan</label>
-            <input type="text" id="namaPelanggan" name="namaPelanggan" required>
-          </div>
+                <div class="form-group">
+                    <label for="namaPelanggan">Nama pelanggan</label>
+                    <input type="text" id="namaPelanggan" name="namaPelanggan" required>
+                </div>
 
-          <div class="form-group">
-            <label for="nomorWA">No. WA</label>
-            <input type="tel" id="nomorWA" name="nomorWA" placeholder="08xxxxxxxxxx"pattern="(\+?62|0)8[0-9 \-]{7,14}" title="Contoh: 081234567890" required>
-          </div>
+                <div class="form-group">
+                    <label for="nomorWA">No. WA</label>
+                    <input type="tel" id="nomorWA" name="nomorWA" placeholder="08xxxxxxxxxx"
+                           pattern="(\+?62|0)8[0-9 \-]{7,14}" title="Contoh: 081234567890" required>
+                </div>
 
-          <div class="form-group">
-            <label for="jenisLayanan">Layanan</label>
-            <select id="jenisLayanan" name="jenisLayanan" required>
-              <option value="">Memuat layanan...</option>
-            </select>
-          </div>
+                <div class="form-group">
+                    <label for="jenisLayanan">Layanan</label>
+                    <select id="jenisLayanan" name="jenisLayanan" required>
+                        <option value="">Memuat layanan...</option>
+                    </select>
+                </div>
 
-          <div class="form-group">
-            <label for="beratKg">Berat (kg)</label>
-            <input type="number" id="beratKg" name="beratKg" min="0.1" step="0.1">
-            <small id="info-minimal"></small>
-          </div>
+                <div class="form-group">
+                    <label for="beratKg">Berat (kg)</label>
+                    <input type="number" id="beratKg" name="beratKg" min="0.1" step="0.1">
+                    <small id="info-minimal"></small>
+                </div>
 
-          <div class="form-group">
-            <label for="totalHarga">Total (Rp)</label>
-            <input type="number" id="totalHarga" name="totalHarga" min="0" step="1" required>
-          </div>
+                <div class="form-group">
+                    <label for="totalHarga">Total (Rp)</label>
+                    <input type="number" id="totalHarga" name="totalHarga" min="0" step="1" required>
+                </div>
 
-          <div class="form-group">
-            <label for="perkiraanSelesai">Perkiraan selesai</label>
-            <input type="date" id="perkiraanSelesai" name="perkiraanSelesai" required>
-          </div>
+                <div class="form-group">
+                    <label for="perkiraanSelesai">Perkiraan selesai</label>
+                    <input type="date" id="perkiraanSelesai" name="perkiraanSelesai" required>
+                </div>
 
-          <div class="form-group">
-            <label for="catatan">Catatan (opsional)</label>
-            <textarea id="catatan" name="catatan" rows="2"></textarea>
-          </div>
+                <div class="form-group">
+                    <label for="catatan">Catatan (opsional)</label>
+                    <textarea id="catatan" name="catatan" rows="2"></textarea>
+                </div>
 
-          <button type="submit" id="btn-simpan" class="btn btn-penuh">Simpan Nota</button>
-        </form>
+                <button type="submit" id="btn-simpan" class="btn btn-penuh">Simpan Nota</button>
+            </form>
 
-        <p id="hasil-nota"></p>
-        <a id="btn-wa" class="btn btn-wa btn-penuh" target="_blank" rel="noopener" style="display:none">Kirim nota via WA</a>
-      </section>
+            <p id="hasil-nota"></p>
+            <a id="btn-wa" class="btn btn-wa btn-penuh" target="_blank" rel="noopener" style="display:none">Kirim nota via WA</a>
+        </section>
 
-      <!-- Kanan: daftar nota (diisi js/daftar-nota.js, #5) -->
-      <section id="daftar-nota" class="struk">
-        <p class="label">Daftar nota</p>
-        <h2>Semua nota</h2>
-        <hr class="garis-putus">
-        <div id="isi-daftar-nota"></div>
-        <p id="pesan-daftar" class="keterangan">Memuat daftar nota...</p>
-      </section>
+        <!-- Tab 2: Cari nota (diisi js/daftar-nota.js, jangan ubah id-nya) -->
+        <section id="daftar-nota" class="struk panel-nota" hidden>
+            <p class="label">Daftar nota</p>
+            <h2>Semua nota</h2>
+            <hr class="garis-putus">
+            <div id="isi-daftar-nota"></div>
+            <p id="pesan-daftar" class="keterangan">Memuat daftar nota...</p>
+        </section>
+    </main>
 
-    </div>
-  </main>
+    <footer class="footer">
+        <div class="footer-isi">
+            <div>
+                <img src="img/logo.png" alt="Logo Laundry Campus" class="footer-logo" width="800" height="242">
+                <p class="footer-tagline">Laundry kiloan dekat ITS.<br>Simpan notanya, lacak cuciannya.</p>
+            </div>
+            <div>
+                <p>Alamat: Jl. Keputih Utara No.75B, Keputih, Kec. Sukolilo, Surabaya</p>
+                <p>Jam buka: setiap hari 06.00–20.00 WIB</p>
+                <p>Anda berada di dalam Halaman Pengelola</p>
+            </div>
+        </div>
+    </footer>
 
-  <script type="module" src="js/nota.js"></script>
-  <script type="module" src="js/daftar-nota.js"></script>
+    <script type="module" src="js/nota.js"></script>
+    <script type="module" src="js/daftar-nota.js"></script>
+
+    <script>
+        // Pindah tab lewat alamat: nota.html#nota-baru atau nota.html#daftar
+        const PANEL = { "nota-baru": "panel-nota-baru", "daftar": "daftar-nota" };
+
+        function tampilkanTab() {
+            const hash = location.hash.slice(1);
+            const aktif = hash in PANEL ? hash : "nota-baru";
+
+            for (const [nama, id] of Object.entries(PANEL)) {
+                document.getElementById(id).hidden = nama !== aktif;
+            }
+            document.querySelectorAll(".tab-nota a").forEach((a) => {
+                const dipilih = a.dataset.tab === aktif;
+                a.className = dipilih ? "btn" : "btn btn-kedua";
+                a.setAttribute("aria-current", dipilih ? "page" : "false");
+            });
+        }
+
+        window.addEventListener("hashchange", tampilkanTab);
+        tampilkanTab();
+    </script>
 </body>
 </html>
