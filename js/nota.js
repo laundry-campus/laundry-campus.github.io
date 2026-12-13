@@ -1,7 +1,7 @@
 import { db } from "./firebase.js";
 import { wajibLogin, logout } from "./auth.js";
 import {
-  collection, doc, getDocs, orderBy, query,
+  collection, doc, getDocs, limit, orderBy, query,
   runTransaction, serverTimestamp, Timestamp,
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
@@ -11,10 +11,14 @@ const elInfoMinimal = document.getElementById("info-minimal");
 const elHasil = document.getElementById("hasil-nota");
 const btnSimpan = document.getElementById("btn-simpan");
 const btnWA = document.getElementById("btn-wa");
+const elSaranNomor = document.getElementById("saran-nomor");
 
 let daftarLayanan = [];
 
-wajibLogin(() => muatLayanan());
+wajibLogin(() => {
+  muatLayanan();
+  saranNomorNota();
+});
 document.getElementById("btn-logout").addEventListener("click", logout);
 
 const rupiah = (n) => "Rp" + n.toLocaleString("id-ID");
@@ -80,6 +84,26 @@ form.beratKg.addEventListener("input", isiTotalOtomatis);
 function buatNomorNota(nomorKertas, hp) {
   const empatAkhir = hp.replace(/\D/g, "").slice(-4);
   return `${String(Number(nomorKertas)).padStart(4, "0")}-${empatAkhir}`;
+}
+
+// ---------- Rekomendasi nomor nota: nota terakhir + 1 ----------
+// Diambil dari nota yang paling baru masuk. Tetap bisa diubah kalau beda dengan nota kertas.
+async function saranNomorNota() {
+  try {
+    const snap = await getDocs(query(collection(db, "nota"), orderBy("tanggalMasuk", "desc"), limit(1)));
+    if (snap.empty) {
+      elSaranNomor.textContent = "Belum ada nota tersimpan.";
+      return;
+    }
+    const terakhir = snap.docs[0].id;                  // contoh "0153-6789"
+    let saran = Number(terakhir.split("-")[0]) + 1;    // 153 + 1 = 154
+    if (saran > 3000) saran = 0;                       // buku nota kertas mulai lagi dari 0
+    if (!form.nomorNota.value) form.nomorNota.value = saran;
+    elSaranNomor.textContent = `Saran: ${saran} (nota terakhir ${terakhir}). Samakan dengan nomor di nota kertas.`;
+  } catch (err) {
+    console.error(err);
+    elSaranNomor.textContent = "";
+  }
 }
 
 async function simpanNota(nomorNota, data) {
@@ -178,6 +202,7 @@ form.addEventListener("submit", async (e) => {
     form.reset();
     form.beratKg.disabled = false;
     elInfoMinimal.textContent = "";
+    saranNomorNota();
   } catch (err) {
     console.error(err);
     elHasil.textContent = err.message === "NOMOR_DIPAKAI"
