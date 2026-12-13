@@ -129,8 +129,15 @@ function buatItem(nomorNota, n) {
         else terbuka.delete(nomorNota);
         tombolDetail.textContent = dibuka ? "Tutup" : "Detail";
     });
-    item.append(" ", tombolDetail, detail);
+    item.append(" ", tombolDetail);
 
+    const tombolHapus = document.createElement("button");
+    tombolHapus.type = "button";
+    tombolHapus.className = "btn btn-kedua";
+    tombolHapus.style.color = "var(--merah)";
+    tombolHapus.textContent = "Hapus";
+    tombolHapus.addEventListener("click", () => hapusNota(nomorNota, tombolHapus));
+    item.append(" ", tombolHapus, detail);
     const garis = document.createElement("hr");
     garis.className = "garis-putus";
     item.append(garis);
@@ -227,6 +234,28 @@ async function ubahStatus(nomorNota, statusBaru, tombol) {
     } catch (err) {
         console.error(err);
         pesanDaftar.textContent = "Gagal mengubah status nota " + nomorNota + ". Cek Console (F12).";
+        tombol.disabled = false;
+    }
+}
+
+// Hapus nota dan status sekaligus, supaya halaman Lacak tidak menampilkan data lama
+async function hapusNota(nomorNota, tombol) {
+    if (!confirm("Hapus nota " + nomorNota + "? Data tidak bisa dikembalikan.")) return;
+
+    tombol.disabled = true;
+    pesanDaftar.textContent = "";
+
+    const batch = writeBatch(db);
+    batch.delete(doc(db, "nota", nomorNota));
+    batch.delete(doc(db, "status", nomorNota));
+
+    try {
+        await batch.commit();
+        terbuka.delete(nomorNota);
+        // Daftar otomatis diperbarui oleh onSnapshot
+    } catch (err) {
+        console.error(err);
+        pesanDaftar.textContent = "Gagal menghapus nota " + nomorNota + ". Cek Console (F12).";
         tombol.disabled = false;
     }
 }
