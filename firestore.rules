@@ -1,9 +1,40 @@
-// firestore.rules - Radar (#5)
-// Aturan akses database. Setelah jadi, salin ke Firebase Console > Firestore > Rules.
-//
-// TODO (#5, Radar):
-// - nota: hanya pengelola yang login boleh baca dan tulis
-// - status: semua orang boleh baca satu data berdasarkan nomor nota
-//   (pakai "allow get", bukan "list", supaya daftar semua nota tidak bisa dilihat);
-//   hanya pengelola yang boleh menulis
-// - layanan: semua orang boleh baca, hanya pengelola yang boleh menulis
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Pengelola = pengguna yang sudah login lewat Firebase Authentication.
+  function isPengelola() {
+      return request.auth != null
+        && request.auth.uid in [
+          'HabSwSDR8xX7ln62lGchR7BR0sr2',
+          'DCKh9Lw2B4OJSZtsNvcBQFdiU5A2',
+          'uGiUeeTYBbWEhh3MbgD3jOkto5e2'
+        ];
+    }
+
+    // NOTA: hanya untuk pengelola yang login (baca & tulis).
+    match /nota/{notaId} {
+      allow read, write: if isPengelola();
+    }
+
+    // STATUS: publik hanya boleh GET satu dokumen berdasarkan ID
+    // (tidak bisa list/query seluruh koleksi). Tulis hanya pengelola.
+    match /status/{statusId} {
+      allow get: if true;
+      allow list: if isPengelola();
+      allow write: if isPengelola();
+    }
+
+    // LAYANAN: baca publik, tulis hanya pengelola.
+    match /layanan/{layananId} {
+      allow read: if true;
+      allow write: if isPengelola();
+    }
+
+    // Semua koleksi lain ditolak secara default.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
