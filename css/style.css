@@ -950,3 +950,15 @@ img {
     align-items: start;
   }
 }
+
+#daftar-nota input[type="search"] {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  font: inherit;
+  background: #fff;
+  border: 2px solid #14213d;  /* samakan dengan warna garis input lain */
+  border-radius: 8px;
+}
