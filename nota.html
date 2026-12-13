@@ -12,7 +12,7 @@
         /* Tab dan panel */
         .tab-nota,
         .panel-nota { width: 100%; max-width: 720px; margin-inline: auto; }
-        .tab-nota { display: flex; gap: 12px; margin-bottom: 16px; }
+        .tab-nota { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
 
         /* Tombol filter dan kotak cari */
         #daftar-nota .form-group { margin-bottom: 20px; }
@@ -57,6 +57,7 @@
         <nav class="tab-nota" aria-label="Menu nota">
             <a href="#nota-baru" data-tab="nota-baru" class="btn">Nota baru</a>
             <a href="#daftar" data-tab="daftar" class="btn btn-kedua">Cari nota</a>
+            <a href="harga.html" class="btn btn-kedua">Harga &amp; promo</a>
         </nav>
 
         <!-- Tab 1: Nota baru (id dan name dipakai nota.js, jangan diubah) -->
