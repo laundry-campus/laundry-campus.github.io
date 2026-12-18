@@ -4,9 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Lacak Cucian | Laundry Campus</title>
+  <!-- SEO (#7): description = kalimat ringkasan di hasil Google -->
   <meta name="description" content="Cek status cucianmu di Laundry Campus Keputih cukup dengan nomor nota digital. Tanpa akun, tanpa login.">
   <link rel="stylesheet" href="css/style.css">
   <link rel="icon" href="img/favicon.png">
+  <!-- Open Graph: kartu pratinjau (judul, deskripsi, gambar) saat link dibagikan di WhatsApp -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Laundry Campus Keputih">
   <meta property="og:title" content="Lacak Cucian | Laundry Campus">
@@ -31,6 +33,8 @@
 
   <main class="container">
     <!-- Di HP bertumpuk, di laptop 2 kolom: form di kiri, hasil di kanan -->
+    <!-- Halaman ini memakai class dari style.css (grid-2, bagian-biru, struk, daftar-harga, stempel),
+         jadi tidak perlu CSS baru. id dipakai lacak.js, jangan diganti tanpa mengubah lacak.js. -->
     <div class="grid-2">
 
       <!-- Form nomor nota -->
@@ -42,7 +46,9 @@
         <!-- novalidate: pengecekan dikerjakan lacak.js -->
         <form id="form-lacak" novalidate>
           <div class="form-group">
+            <!-- label for = id input: klik tulisan "Nomor nota" langsung memfokuskan kotak isian -->
             <label for="nomor-nota">Nomor nota</label>
+            <!-- name="nota" membuat alamat lacak.html?nota=... (sama dengan form di Beranda) -->
             <input id="nomor-nota" type="text" name="nota" placeholder="Contoh: 0153-6789" autocomplete="off">
             <!-- Pesan error muncul di sini -->
             <p id="error-nota" class="pesan-error"></p>
@@ -57,6 +63,7 @@
         <p class="label">Status cucian</p>
         <h2 id="judul-hasil">Mencari nota...</h2>
         <hr class="garis-putus">
+        <!-- Slot kosong (span id=isi-...) diisi lacak.js setelah data ditemukan -->
         <ul id="detail-hasil" class="daftar-harga" hidden>
           <li><span>Status</span> <span id="isi-status" class="harga"></span></li>
           <li><span>Layanan</span> <span id="isi-layanan" class="harga"></span></li>
@@ -66,6 +73,7 @@
 
         <!-- 3 tahap cucian + jamnya (dari waktuTahap). Class .stempel sudah ada di style.css -->
         <hr class="garis-putus">
+        <!-- ol (daftar berurutan) karena urutan tahap bermakna: Diterima -> Diproses -> Siap diambil -->
         <ol id="tahap-hasil" class="daftar-harga" hidden>
           <li><span class="stempel stempel-diterima">Diterima</span> <span id="jam-diterima" class="harga">belum</span></li>
           <li><span class="stempel stempel-diproses">Diproses</span> <span id="jam-diproses" class="harga">belum</span></li>
